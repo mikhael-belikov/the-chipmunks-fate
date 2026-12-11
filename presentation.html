@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Chipmunks' Fate — Final Jury Presentation</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#141118;--card:#1e1a24;--cream:#FFF7E6;--cyan:#00F0FF;--magenta:#FF2A85;
+  --gold:#FFB800;--wood:#3a2718;--wood2:#5a3f2a;--text:#e8e0d0;--dim:#888;
+  --slide-w:1280px;--slide-h:720px;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:'Segoe UI',system-ui,sans-serif;color:var(--text)}
+#app{position:relative;width:var(--slide-w);height:var(--slide-h);margin:auto;background:var(--bg);overflow:hidden;border:2px solid var(--wood2)}
+/* scale to fit viewport */
+@media(min-aspect-ratio:16/9){#app{height:100vh;width:calc(100vh*16/9)}}
+@media(max-aspect-ratio:16/9){#app{width:100vw;height:calc(100vw*9/16)}}
+
+/* HUD */
+#hud{position:absolute;top:0;left:0;right:0;height:38px;background:linear-gradient(180deg,rgba(30,26,36,.95),rgba(20,17,24,.85));display:flex;align-items:center;padding:0 16px;z-index:100;border-bottom:1px solid var(--wood2);gap:12px;font-size:12px}
+#hud .badge{background:var(--magenta);color:#fff;padding:2px 10px;border-radius:10px;font-weight:700;font-size:11px;letter-spacing:1px}
+#hud .gauge-wrap{flex:1;height:8px;background:var(--card);border-radius:4px;overflow:hidden;border:1px solid var(--wood2)}
+#hud .gauge-fill{height:100%;background:linear-gradient(90deg,var(--magenta),var(--cyan));transition:width .4s ease;border-radius:4px}
+#hud .counter{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700;min-width:60px;text-align:center}
+#hud button{background:none;border:1px solid var(--dim);color:var(--text);padding:3px 10px;border-radius:4px;cursor:pointer;font-size:11px;transition:all .2s}
+#hud button:hover{border-color:var(--cyan);color:var(--cyan)}
+#hud button.active{border-color:var(--magenta);color:var(--magenta)}
+.gauge-label{color:var(--gold);font-weight:700;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+
+/* Timeline */
+#timeline{position:absolute;bottom:0;left:0;right:0;height:48px;background:linear-gradient(0deg,rgba(30,26,36,.95),rgba(20,17,24,.8));z-index:100;border-top:1px solid var(--wood2);display:flex;align-items:center;padding:0 20px}
+#timeline .track{flex:1;height:4px;background:var(--card);border-radius:2px;position:relative;margin:0 10px}
+#timeline .track-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--magenta));border-radius:2px;transition:width .5s ease}
+#timeline .checkpoints{position:absolute;top:-6px;left:0;right:0;height:16px;display:flex;justify-content:space-between;pointer-events:none}
+#timeline .cp{width:16px;height:16px;border-radius:50%;background:var(--wood2);border:2px solid var(--dim);transition:all .3s}
+#timeline .cp.done{background:var(--gold);border-color:var(--gold)}
+#timeline .cp.active{background:var(--magenta);border-color:var(--magenta);box-shadow:0 0 8px var(--magenta)}
+#manny-runner{position:absolute;bottom:20px;width:28px;height:36px;transition:left .5s cubic-bezier(.34,1.56,.64,1);z-index:101;pointer-events:none}
+.nav-btn{background:var(--card);border:1px solid var(--wood2);color:var(--text);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.nav-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* Slides */
+.slide{position:absolute;top:38px;left:0;right:0;bottom:48px;padding:30px 50px;display:none;opacity:0;transition:opacity .4s ease}
+.slide.active{display:flex;flex-direction:column;opacity:1}
+.slide h1{font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.2}
+.slide h2{font-size:22px;font-weight:700;color:var(--gold);margin-bottom:8px}
+.slide h3{font-size:16px;font-weight:600;color:var(--cyan);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.slide p,.slide li{font-size:13px;line-height:1.6;color:var(--text)}
+.slide .sub{font-size:11px;color:var(--dim);margin-top:4px}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--wood2);border-radius:10px;padding:16px 20px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--magenta),var(--cyan))}
+.card.cream{background:rgba(255,247,230,.06);border-color:rgba(255,247,230,.15)}
+.card-grid{display:grid;gap:12px;flex:1}
+.cols-2{grid-template-columns:1fr 1fr}
+.cols-3{grid-template-columns:1fr 1fr 1fr}
+.cols-4{grid-template-columns:1fr 1fr 1fr 1fr}
+
+/* Tags */
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.tag-cyan{background:rgba(0,240,255,.15);color:var(--cyan)}
+.tag-magenta{background:rgba(255,42,133,.15);color:var(--magenta)}
+.tag-gold{background:rgba(255,184,0,.15);color:var(--gold)}
+
+/* Divider slides */
+.divider{justify-content:center;align-items:center;text-align:center}
+.divider .section-num{font-size:80px;font-weight:900;background:linear-gradient(135deg,var(--magenta),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.divider h1{font-size:40px;margin-top:8px;letter-spacing:2px}
+.divider .bar{width:120px;height:4px;background:linear-gradient(90deg,var(--magenta),var(--cyan));margin:16px auto;border-radius:2px}
+
+/* Smash seal */
+.seal{width:80px;height:80px;background:radial-gradient(circle,var(--gold),#cc8800);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 20px rgba(255,184,0,.4);transition:transform .2s;z-index:10;font-size:24px}
+.seal:hover{transform:translate(-50%,-50%) scale(1.1)}
+.seal.smashed{display:none}
+.reveal-content{opacity:0;transition:opacity .5s;pointer-events:none}
+.reveal-content.shown{opacity:1;pointer-events:auto}
+
+/* Combat arena */
+.arena-canvas{background:#0d0a12;border:2px solid var(--wood2);border-radius:8px}
+
+/* Camera sim */
+.cam-sim{perspective:600px;width:300px;height:200px;margin:0 auto}
+.cam-stage{width:100%;height:100%;background:linear-gradient(180deg,#2a4a1a,#1a3a0a);border-radius:8px;transform-style:preserve-3d;transition:transform .6s ease;position:relative;display:flex;align-items:center;justify-content:center;border:2px solid var(--wood2)}
+.cam-sprite{width:60px;height:80px;background:var(--cream);border-radius:4px;transition:transform .6s ease;position:relative}
+
+/* Boss HP bar */
+.boss-hp{width:100%;height:24px;background:var(--card);border-radius:12px;overflow:hidden;border:2px solid var(--magenta);position:relative}
+.boss-hp-fill{height:100%;background:linear-gradient(90deg,var(--magenta),#ff6060);transition:width .5s ease;border-radius:12px}
+.boss-hp-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
+
+/* Particles */
+.particle{position:absolute;border-radius:50%;pointer-events:none;z-index:200}
+
+/* Buttons */
+.action-btn{background:linear-gradient(135deg,var(--magenta),#cc1166);color:#fff;border:none;padding:10px 24px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:all .2s;box-shadow:0 4px 15px rgba(255,42,133,.3)}
+.action-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,42,133,.5)}
+.action-btn.cyan{background:linear-gradient(135deg,var(--cyan),#0088aa)}
+.action-btn.gold{background:linear-gradient(135deg,var(--gold),#cc8800)}
+
+/* Drop zone */
+.drop-zone{border:2px dashed var(--wood2);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:11px;text-align:center;padding:12px;min-height:80px;background:rgba(0,0,0,.2)}
+
+/* Shake */
+@keyframes shake{0%,100%{transform:translate(0)}10%{transform:translate(-8px,4px)}30%{transform:translate(6px,-4px)}50%{transform:translate(-4px,6px)}70%{transform:translate(4px,-2px)}90%{transform:translate(-2px,4px)}}
+.shaking{animation:shake .4s ease}
+
+/* Loop diagram */
+.loop-node{padding:10px 16px;border-radius:8px;cursor:pointer;border:2px solid var(--wood2);transition:all .3s;text-align:center;font-size:12px;font-weight:600}
+.loop-node:hover,.loop-node.active{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,240,255,.3)}
+.loop-arrow{color:var(--gold);font-size:20px;display:flex;align-items:center}
+
+/* Scrollable content */
+.scroll-content{overflow-y:auto;flex:1;padding-right:8px}
+.scroll-content::-webkit-scrollbar{width:4px}
+.scroll-content::-webkit-scrollbar-track{background:var(--card)}
+.scroll-content::-webkit-scrollbar-thumb{background:var(--wood2);border-radius:2px}
+
+/* Damage number */
+.dmg-num{position:absolute;font-size:28px;font-weight:900;color:var(--magenta);text-shadow:0 2px 4px #000;pointer-events:none;z-index:200;animation:dmgFloat 1s ease forwards}
+@keyframes dmgFloat{0%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-60px) scale(.8)}}
+
+/* Print */
+@media print{
+  #app{width:100%!important;height:auto!important;overflow:visible!important}
+  .slide{display:flex!important;opacity:1!important;position:relative!important;top:auto!important;page-break-after:always;min-height:680px}
+  #hud,#timeline,#manny-runner,.seal,.nav-btn,.action-btn{display:none!important}
+  .reveal-content{opacity:1!important;pointer-events:auto!important}
+  .card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HUD -->
+<div id="hud">
+  <span class="gauge-label">Party Groove</span>
+  <div class="gauge-wrap"><div class="gauge-fill" id="gaugeBar" style="width:0%"></div></div>
+  <span class="badge" id="sectionBadge">01 MDA</span>
+  <span class="counter" id="slideCounter">01 / 26</span>
+  <button id="btnRave" onclick="toggleRave()">♫ RAVE BEAT</button>
+  <button onclick="window.print()">🖨 PDF</button>
+</div>
+
+<!-- SLIDES -->
+<!-- Slide 01: Cover -->
+<section class="slide" data-section="COVER">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+    <div style="font-size:11px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-bottom:8px">Game Design Fundamentals — Final Jury</div>
+    <h1 style="font-size:48px;background:linear-gradient(135deg,var(--gold),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent">THE CHIPMUNKS' FATE</h1>
+    <div style="font-size:16px;color:var(--cyan);margin:6px 0">Battle for Planet WALNAUTR</div>
+    <div style="width:100px;height:3px;background:linear-gradient(90deg,var(--magenta),var(--cyan));margin:12px auto;border-radius:2px"></div>
+    <div style="font-size:13px;color:var(--text);margin:6px 0">Aditya Sharma — Lab 2, Game Art &amp; Design, Semester 3</div>
+    <div style="font-size:12px;color:var(--dim)">Ecole Intuit Lab, New Delhi — December 2026</div>
+    <div style="font-size:11px;color:var(--dim);margin-top:4px">Build v1.0 — 45° Oblique 2.5D Diorama (Unity 6 &amp; HTML5 Canvas)</div>
+    <button class="action-btn" style="margin-top:24px" onclick="crashParty(this)">⚡ CRASH THE PARTY (START) ⚡</button>
+  </div>
+</section>
+
+<!-- Slide 02: Presentation Structure -->
+<section class="slide" data-section="GUIDE">
+  <h2>Presentation Structure</h2>
+  <p class="sub" style="margin-bottom:12px">6-Section Student Guide — GAD2 Final Jury Template</p>
+  <div class="card-grid cols-3" style="flex:1">
+    <div class="card"><h3><span class="tag tag-magenta">01</span> MDA Framework</h3><p>Mechanics → Dynamics → Aesthetics analysis of The Chipmunks' Fate. Design hypothesis, ideation alternatives, and observed vs. intended MDA shifts.</p></div>
+    <div class="card"><h3><span class="tag tag-cyan">02</span> Concept Development</h3><p>Core game idea, player objectives, design proposition, and the three nested gameplay loops (Micro → Core → Macro).</p></div>
+    <div class="card"><h3><span class="tag tag-gold">03</span> Iteration &amp; 3Cs</h3><p>Concept iteration timeline (1-Button → 75° → 45° Diorama), Character/Controls/Camera design, and evidence of design decisions.</p></div>
+    <div class="card"><h3><span class="tag tag-magenta">04</span> Research &amp; References</h3><p>Research questions, methodology, findings on 45° oblique projection, competitive analysis (Cult of the Lamb, Hades, Shank).</p></div>
+    <div class="card"><h3><span class="tag tag-cyan">05</span> Prototype Evidence</h3><p>MDA in practice — playable build walkthrough, mechanics/dynamics/aesthetics evidence, and iteration before/after comparison.</p></div>
+    <div class="card"><h3><span class="tag tag-gold">06</span> Jury Review</h3><p>Reflection on what worked, scope trade-offs, next steps, and the interactive Final Boss Q&amp;A battle.</p></div>
+  </div>
+</section>
+
+<!-- Slide 03: Project Snapshot -->
+<section class="slide" data-section="GUIDE">
+  <h2>Project Snapshot</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card">
+      <h3>Game Identity</h3>
+      <p><strong style="color:var(--gold)">Title:</strong> The Chipmunks' Fate — Battle for Planet WALNAUTR</p>
+      <p style="margin-top:6px"><strong style="color:var(--cyan)">Hook:</strong> A hand-drawn 2.5D brawler where a street-punk chipmunk named Manny fights through neon-lit nightclubs to defeat his demonic brother Danny.</p>
+      <p style="margin-top:6px"><strong style="color:var(--magenta)">High Concept:</strong> 1970s rockabilly rebellion meets dark satirical chipmunk warfare in a storybook diorama world.</p>
+    </div>
+    <div class="card">
+      <h3>Technical Specs</h3>
+      <p><strong>Platform:</strong> Web Browser (Unity 6 &amp; HTML5 Canvas)</p>
+      <p><strong>Format:</strong> 3-Act Campaign + Endless Rave Arena</p>
+      <p><strong>Camera:</strong> 45° Oblique 2.5D (0.7071 foreshortening)</p>
+      <p><strong>Art Pipeline:</strong> Hand-drawn in Adobe Photoshop</p>
+      <p style="margin-top:6px"><strong>Input Evolution:</strong></p>
+      <p style="font-size:11px;color:var(--dim)">1-Button Pitch → WASD + Mouse + Space + LMB/RMB + 1/2/Tab + Q</p>
+    </div>
+    <div class="card" style="grid-column:span 2">
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px">
+        <button class="action-btn" onclick="crashParty(this)">⚡ CRASH THE PARTY ⚡</button>
+        <div style="font-size:12px;color:var(--dim)">Click to celebrate the start of the presentation!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 04: Section 01 Divider -->
+<section class="slide divider" data-section="01 MDA">
+  <div class="section-num">01</div>
+  <h1>MDA FRAMEWORK</h1>
+  <div class="bar"></div>
+  <p style="color:var(--dim)">Mechanics — Dynamics — Aesthetics</p>
+</section>
+
+<!-- Slide 05: MDA Breakdown -->
+<section class="slide" data-section="01 MDA">
+  <h2>MDA Breakdown of the Initial Concept</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card" style="position:relative" id="seal5wrap">
+      <div class="seal" onclick="smashSeal(this,'seal5wrap')">🔮</div>
+      <div class="reveal-content">
+        <h3><span class="tag tag-magenta">Mechanics</span></h3>
+        <p><strong>2-Weapon Switching:</strong> The Party-Monger (blade gauntlet, palm slam) ↔ Glow-Saber-Shoot (neon saber, piercing gunshot).</p>
+        <p style="margin-top:4px"><strong>Q — Endless Dance Curse:</strong> 3s disco freeze → confetti explosion with AoE splash damage.</p>
+        <p style="margin-top:4px"><strong>Space — Dash:</strong> i-frame slide with invincibility.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="tag tag-cyan">Dynamics</span></h3>
+      <p><strong>Shield-Breaking:</strong> Party-Monger's palm slam shatters Bouncer shields, forcing weapon switching.</p>
+      <p style="margin-top:4px"><strong>Crowd Herding:</strong> Group enemies → Q-Curse for maximum AoE damage efficiency.</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag tag-gold">Aesthetics</span></h3>
+      <p>1970s rockabilly rebellion × dark satirical humor. Hand-drawn storybook world with neon nightclub energy.</p>
+      <p style="margin-top:4px">Cream sticker borders (#FFF7E6) on every sprite = paper-cutout diorama feel.</p>
+    </div>
+    <div class="card cream">
+      <h3>Design Hypothesis</h3>
+      <p>"A 45° oblique diorama camera combined with hand-drawn sticker-bordered sprites will make the 2.5D brawler feel like a playable pop-up storybook while maintaining combat readability."</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 06: MDA Ideation -->
+<section class="slide" data-section="01 MDA">
+  <h2>MDA Ideation &amp; Design Alternatives</h2>
+  <div class="card-grid cols-3" style="flex:1">
+    <div class="card">
+      <h3><span class="tag tag-magenta">Idea A</span> 1-Button Runner</h3>
+      <p>Minimal auto-run brawler. Single tap = attack. Rejected: too shallow for GAD2 scope, no weapon variety.</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag tag-cyan">Idea B</span> 75° Twin-Stick</h3>
+      <p>Near-top-down shooter. Dual analog. Rejected: flattened the hand-drawn art, lost the storybook diorama.</p>
+    </div>
+    <div class="card" style="border-color:var(--gold)">
+      <h3><span class="tag tag-gold">Idea C ✓</span> 45° Storybook Brawler</h3>
+      <p>Cult of the Lamb–inspired diorama. Preserves upright sprite art + readable combat depth. <strong style="color:var(--gold)">SELECTED.</strong></p>
+    </div>
+    <div class="card" style="grid-column:span 3">
+      <h3>Design Trade-Offs (Scope Cuts)</h3>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:6px">
+        <span class="tag tag-magenta">✂ Wallet-Chucks deferred (time)</span>
+        <span class="tag tag-magenta">✂ 5 Expression Sheets deferred (time)</span>
+        <span class="tag tag-magenta">✂ Danny's demon family lore deferred</span>
+        <span class="tag tag-gold">✓ Focus: core 2-weapon combat + 3-Act campaign polish</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 07: Intended vs Observed MDA -->
+<section class="slide" data-section="01 MDA">
+  <h2>Intended vs. Observed MDA</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card" style="position:relative" id="seal7wrap">
+      <div class="seal" onclick="smashSeal(this,'seal7wrap')">🛡️</div>
+      <div class="reveal-content">
+        <h3>Intended MDA</h3>
+        <p><strong>Mechanics:</strong> Precise weapon-switching combos with deep timing windows.</p>
+        <p><strong>Dynamics:</strong> Methodical crowd control via dance curse positioning.</p>
+        <p><strong>Aesthetics:</strong> Dark satirical humor balanced with storybook charm.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Observed MDA</h3>
+      <p><strong>Mechanics:</strong> Players favored Glow-Saber-Shoot's range; Party-Monger used mainly for shield-breaking.</p>
+      <p><strong>Dynamics:</strong> More aggressive rush-and-dash than intended methodical play.</p>
+      <p><strong>Aesthetics:</strong> The storybook diorama charm resonated strongly — dark humor landed well.</p>
+    </div>
+    <div class="card cream" style="grid-column:span 2">
+      <h3>Key Shift</h3>
+      <p>The dance curse became a "panic button" rather than a planned tactical ability. Players naturally herded enemies before realizing herding was the intended loop — <strong style="color:var(--cyan)">emergent dynamics matched design intent.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 08: Section 02 Divider -->
+<section class="slide divider" data-section="02 CONCEPT">
+  <div class="section-num">02</div>
+  <h1>CONCEPT DEVELOPMENT<br>&amp; GAME LOOPS</h1>
+  <div class="bar"></div>
+  <p style="color:var(--dim)">From Core Idea to Gameplay Systems</p>
+</section>
+
+<!-- Slide 09: Core Game Idea -->
+<section class="slide" data-section="02 CONCEPT">
+  <h2>Core Game Idea Development</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card">
+      <h3>Core Idea</h3>
+      <p>A street-punk chipmunk named Manny fights through neon-lit nightclubs, smashing objectives and defeating waves of enemies to confront his demonic brother Danny.</p>
+    </div>
+    <div class="card">
+      <h3>Player Objective</h3>
+      <p>Clear all enemies + destroy the environment objective in each Act to progress. Defeat Danny (2,500 HP) in Act 3 to unlock Endless Rave Arena.</p>
+    </div>
+    <div class="card">
+      <h3>Design Proposition</h3>
+      <p>"What if a brawler felt like playing inside a hand-drawn pop-up storybook, where every punch sends paper confetti flying?"</p>
+    </div>
+    <div class="card">
+      <h3>Challenge &amp; Core Mechanic</h3>
+      <p><strong>Challenge:</strong> Managing weapon switching (melee vs. ranged), dash timing, and Q-curse crowd control under escalating enemy waves.</p>
+      <p style="margin-top:4px"><strong>Core Mechanic:</strong> Two-weapon combat with contextual switching (shields demand Party-Monger; crowds demand Glow-Saber-Shoot).</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 10: Gameplay Loops -->
+<section class="slide" data-section="02 CONCEPT">
+  <h2>Gameplay Loop Breakdown</h2>
+  <p class="sub" style="margin-bottom:8px">Click each loop to highlight its path</p>
+  <div style="display:flex;gap:12px;margin-bottom:12px">
+    <button class="action-btn" style="font-size:11px;padding:6px 14px" onclick="highlightLoop('micro')">Micro Loop</button>
+    <button class="action-btn cyan" style="font-size:11px;padding:6px 14px" onclick="highlightLoop('core')">Core Loop</button>
+    <button class="action-btn gold" style="font-size:11px;padding:6px 14px" onclick="highlightLoop('macro')">Macro Loop</button>
+  </div>
+  <div class="card-grid cols-3" style="flex:1">
+    <div class="card" id="loop-micro" style="transition:all .3s">
+      <h3><span class="tag tag-magenta">Micro Loop</span></h3>
+      <p>Encounter → Weapon Switch → Attack/Dash → Kill → Next Encounter</p>
+      <p class="sub">~5–15 seconds per cycle. The moment-to-moment combat feel.</p>
+    </div>
+    <div class="card" id="loop-core" style="transition:all .3s">
+      <h3><span class="tag tag-cyan">Core Loop</span></h3>
+      <p>Enter Act → Clear Enemies → Destroy Objective → Unlock Reward → Advance</p>
+      <p class="sub">Act 1: Disco Ball → Glow-Saber-Shoot</p>
+      <p class="sub">Act 2: Bass Speaker → Act 3 Access</p>
+    </div>
+    <div class="card" id="loop-macro" style="transition:all .3s">
+      <h3><span class="tag tag-gold">Macro Loop</span></h3>
+      <p>Campaign (3 Acts) → Defeat Danny (2,500 HP) → Victory Dance → Endless Rave Arena</p>
+      <p class="sub">Full session arc: ~20–30 minutes campaign, then infinite replayability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 11: Mechanic-to-Loop -->
+<section class="slide" data-section="02 CONCEPT">
+  <h2>Mechanic-to-Loop Relationship</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card" style="position:relative" id="seal11wrap">
+      <div class="seal" onclick="smashSeal(this,'seal11wrap')">🥊</div>
+      <div class="reveal-content">
+        <h3>Player Input → System Response</h3>
+        <p><strong>LMB (Weapon 1):</strong> 3-blade slash combo → hit-stop + slash particles → enemy knockback</p>
+        <p><strong>LMB (Weapon 2):</strong> Rapid neon slashes → cyan/magenta trail arcs → pierce through</p>
+        <p><strong>RMB (Weapon 1):</strong> Palm slam → screen shake → shield shatter + shockwave</p>
+        <p><strong>RMB (Weapon 2):</strong> Piercing gunshot → bullet trail → long-range precision</p>
+        <p><strong>Q:</strong> Disco aura → 3s enemy freeze + dance → confetti explosion</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Player Decision &amp; Loop Sustainment</h3>
+      <p><strong>Decision:</strong> When to switch weapons, when to dash, when to group enemies for Q-curse.</p>
+      <p style="margin-top:6px"><strong>Sustainment:</strong> Each Act introduces new enemy types requiring different tactical mixes — Civilians (rush), Security (dodge), Bouncers (shield-break), Danny (pattern-read).</p>
+      <p style="margin-top:6px"><strong>Reward Pacing:</strong> Weapon unlock after Act 1 → new arena hazards in Act 2 → boss spectacle in Act 3 → infinite mode.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 12: Section 03 Divider -->
+<section class="slide divider" data-section="03 3Cs">
+  <div class="section-num">03</div>
+  <h1>CONCEPT ITERATIONS<br>&amp; THE 3Cs</h1>
+  <div class="bar"></div>
+  <p style="color:var(--dim)">Character — Controls — Camera</p>
+</section>
+
+<!-- Slide 13: Concept Iteration Timeline -->
+<section class="slide" data-section="03 3Cs">
+  <h2>Concept Iteration Timeline</h2>
+  <div class="card-grid cols-3" style="flex:1">
+    <div class="card">
+      <h3><span class="tag tag-magenta">Iteration 01</span></h3>
+      <p><strong>1-Button &amp; Low-Angle</strong></p>
+      <p class="sub">Auto-run brawler. Single-tap attacks. Near-flat side camera. Too simple, art lost in perspective.</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag tag-cyan">Iteration 02</span></h3>
+      <p><strong>75° Overhead Proto</strong></p>
+      <p class="sub">Twin-stick top-down. Sprites flattened, storybook charm lost. Combat felt like a shooter, not a brawler.</p>
+    </div>
+    <div class="card" style="border-color:var(--gold)">
+      <h3><span class="tag tag-gold">Iteration 03 ✓</span></h3>
+      <p><strong>45° Cult Diorama + PS Art</strong></p>
+      <p class="sub">Oblique projection (0.7071 foreshorten). Upright sprites preserved. Storybook diorama achieved. 3-Act structure solidified.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>Interactive Camera Angle Comparison</h3>
+    <div style="display:flex;gap:12px;align-items:center;justify-content:center;margin-top:8px">
+      <button class="action-btn" style="font-size:11px;padding:6px 12px" onclick="setCamAngle(15)">15° Flat</button>
+      <button class="action-btn cyan" style="font-size:11px;padding:6px 12px" onclick="setCamAngle(75)">75° Steep</button>
+      <button class="action-btn gold" style="font-size:11px;padding:6px 12px" onclick="setCamAngle(45)">45° Diorama ✓</button>
+      <div class="cam-sim" id="camSim1">
+        <div class="cam-stage" id="camStage1"><div class="cam-sprite" id="camSprite1">🐿️</div></div>
+      </div>
+      <div style="font-size:12px;color:var(--dim);max-width:140px" id="camLabel1">Select an angle to see the foreshortening transform</div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 14: The 3Cs + Combat Arena -->
+<section class="slide" data-section="03 3Cs">
+  <h2>The 3Cs: Character, Controls, Camera</h2>
+  <div style="display:flex;gap:12px;flex:1">
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="card" style="flex:1">
+        <h3><span class="tag tag-magenta">Character</span></h3>
+        <p>Manny — full PS turnaround, idle/attack poses for both weapons, dash pose, Q-cast pose, victory dance. <span style="color:var(--dim)">(5 expression sheets deferred)</span></p>
+      </div>
+      <div class="card" style="flex:1">
+        <h3><span class="tag tag-cyan">Controls</span></h3>
+        <p>WASD movement, Space dash (i-frame), LMB/RMB attacks, 1/2/Tab/Scroll weapon switch, Q dance curse.</p>
+      </div>
+      <div class="card" style="flex:1">
+        <h3><span class="tag tag-gold">Camera</span></h3>
+        <p>45° oblique, 0.7071 foreshortening. Cream sticker borders on all sprites. Elliptical floor shadows.</p>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div style="font-size:11px;color:var(--dim)">Live Combat Mini-Arena — Press 1, 2, Space, Q</div>
+      <canvas class="arena-canvas" id="arena1" width="480" height="340"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 15: 3Cs Evidence -->
+<section class="slide" data-section="03 3Cs">
+  <h2>3Cs: Evidence &amp; Design Decisions</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card">
+      <h3>Character &amp; Control Evidence</h3>
+      <div class="drop-zone">[DROP PS ASSET / UNITY SCREENSHOT HERE]<br>Manny turnaround + equipped poses</div>
+    </div>
+    <div class="card">
+      <h3>Camera &amp; Spatial Evidence</h3>
+      <div class="drop-zone">[DROP PS ASSET / UNITY SCREENSHOT HERE]<br>45° diorama view with depth layers</div>
+    </div>
+    <div class="card" style="grid-column:span 2">
+      <h3>Design Problem → Design Response</h3>
+      <p><strong style="color:var(--magenta)">Problem:</strong> Depth ambiguity in oblique-view brawlers — players misjudge attack range on the Y axis.</p>
+      <p style="margin-top:6px"><strong style="color:var(--cyan)">Response:</strong> Warm cream sticker borders (#FFF7E6) on every sprite separate characters from the painted background. Elliptical floor shadows ground entities to the play surface. Planar slash arcs constrained to 2D ensure attacks read cleanly despite the 3D-like projection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 16: Section 04 Divider -->
+<section class="slide divider" data-section="04 RESEARCH">
+  <div class="section-num">04</div>
+  <h1>RESEARCH &amp;<br>REFERENCES</h1>
+  <div class="bar"></div>
+  <p style="color:var(--dim)">Theory, Analysis &amp; Creative Sources</p>
+</section>
+
+<!-- Slide 17: Research Questions -->
+<section class="slide" data-section="04 RESEARCH">
+  <h2>Research Questions &amp; Findings</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card" style="position:relative" id="seal17wrap">
+      <div class="seal" onclick="smashSeal(this,'seal17wrap')">🔬</div>
+      <div class="reveal-content">
+        <h3>Research Question</h3>
+        <p>"How does camera projection angle (15° vs. 45° vs. 75°) affect combat readability and hand-drawn sprite preservation in a 2.5D brawler?"</p>
+        <p style="margin-top:6px"><strong>Method:</strong> Comparative prototyping + player observation + oblique projection math analysis.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Key Findings</h3>
+      <p><strong style="color:var(--cyan)">Finding 01:</strong> 45° oblique projection (Y × sin(45°) = Y × 0.7071) maintains full sprite height while compressing floor depth, creating the ideal "storybook diorama" framing.</p>
+      <p style="margin-top:6px"><strong style="color:var(--gold)">Finding 02:</strong> Key PS poses + procedural squash-and-stretch + smear arcs deliver full combat expressiveness without requiring frame-by-frame traditional animation.</p>
+    </div>
+    <div class="card cream" style="grid-column:span 2">
+      <h3>Application</h3>
+      <p>Adopted the 45° projection with a constant FORESHORTEN = 0.7071 multiplier on all Y-axis positions. Combined 6 key Photoshop character poses (idle, attack×2, dash, cast, victory) with runtime squash-and-stretch interpolation for fluid movement at zero additional art cost.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 18: Competitive Analysis -->
+<section class="slide" data-section="04 RESEARCH">
+  <h2>Competitive &amp; Reference Game Analysis</h2>
+  <div class="card-grid cols-3" style="flex:1">
+    <div class="card">
+      <h3><span class="tag tag-magenta">Cult of the Lamb</span></h3>
+      <p><strong>Borrowed:</strong> 45° diorama camera, storybook world presentation, dark-cute aesthetic contrast.</p>
+      <p class="sub">Differentiated: TCF uses hand-drawn PS art vs. CotL's rigged vector animation.</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag tag-cyan">Hades</span></h3>
+      <p><strong>Borrowed:</strong> Weapon-switching mid-combat, dash i-frames, procedural enemy spawning, replay loop design.</p>
+      <p class="sub">Differentiated: TCF is 3-Act linear first, endless second; Hades is roguelike-first.</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag tag-gold">Shank &amp; Kill-Bunny</span></h3>
+      <p><strong>Borrowed:</strong> Bold ink outlines, exaggerated action poses, violent cartoon humor, Glow-Saber-Shoot weapon design.</p>
+      <p class="sub">Differentiated: 2.5D oblique vs. Shank's pure side-scroller; original chipmunk IP.</p>
+    </div>
+    <div class="card cream" style="grid-column:span 3">
+      <h3>Differentiation Summary</h3>
+      <p>TCF stands apart through its <strong>hand-drawn Photoshop art pipeline</strong> (every sprite painted by Aditya Sharma), <strong>cream sticker border identity</strong>, <strong>paper-cutout diorama camera</strong>, and <strong>dark rockabilly chipmunk IP</strong> — no other brawler occupies this exact aesthetic niche.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 19: References & Credits -->
+<section class="slide" data-section="04 RESEARCH">
+  <h2>References &amp; Credits Register</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card">
+      <h3>Design &amp; Theory Sources</h3>
+      <ul style="list-style:none;padding:0">
+        <li>• Hunicke, LeBlanc, Zubek — <em>"MDA: A Formal Approach to Game Design"</em> (2004)</li>
+        <li>• Jesse Schell — <em>The Art of Game Design</em></li>
+        <li>• Steve Swink — <em>Game Feel</em></li>
+        <li>• GDC Vault — Cult of the Lamb postmortem, Hades combat design talks</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Visual &amp; Audio Assets</h3>
+      <ul style="list-style:none;padding:0">
+        <li>• <strong>All character art, sprites, weapons, environments:</strong> Hand-drawn by Aditya Sharma in Adobe Photoshop</li>
+        <li>• <strong>Music:</strong> Suno AI–generated tracks + Web Audio synthesis</li>
+        <li>• <strong>SFX:</strong> Web Audio API procedural synthesis</li>
+      </ul>
+    </div>
+    <div class="card" style="grid-column:span 2">
+      <h3>Technical Sources</h3>
+      <p>Unity 6 (3D engine for 2.5D diorama staging) | HTML5 Canvas 2D API (web prototype) | Web Audio API (procedural audio)</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 20: Section 05 Divider -->
+<section class="slide divider" data-section="05 PROTO">
+  <div class="section-num">05</div>
+  <h1>PROTOTYPE EVIDENCE:<br>MDA IN PRACTICE</h1>
+  <div class="bar"></div>
+  <p style="color:var(--dim)">The Playable Build — Mechanics, Dynamics &amp; Aesthetics Demonstrated</p>
+</section>
+
+<!-- Slide 21: Prototype Overview -->
+<section class="slide" data-section="05 PROTO">
+  <h2>Prototype Overview</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card">
+      <h3>Build Info</h3>
+      <p><strong>Version:</strong> v1.0 — 45° Oblique 2.5D Diorama Build</p>
+      <p><strong>Engine:</strong> HTML5 Canvas (single-file deployment)</p>
+      <p><strong>Playable at:</strong> <span style="color:var(--cyan)">mikhael-belikov.github.io/the-chipmunks-fate/</span></p>
+    </div>
+    <div class="card">
+      <h3>Player Objective by Act</h3>
+      <p><strong>Act 1:</strong> 6 enemies + Disco Ball → Unlocks Glow-Saber-Shoot</p>
+      <p><strong>Act 2:</strong> 10 enemies + Bass Speaker → Advances to Act 3</p>
+      <p><strong>Act 3:</strong> Danny Devil Boss (2,500 HP) → Victory + Arena</p>
+    </div>
+    <div class="card" style="grid-column:span 2">
+      <h3>Annotated Build Screenshot</h3>
+      <div class="drop-zone" style="min-height:160px">[DROP ANNOTATED UNITY / HTML5 SCREENSHOT HERE]<br>Show: HUD, weapon icons, enemy types, environment objective, 45° diorama framing</div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 22: Prototype Mechanics Evidence -->
+<section class="slide" data-section="05 PROTO">
+  <h2>Prototype Evidence: Mechanics</h2>
+  <div style="display:flex;gap:12px;flex:1">
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="card" style="flex:1">
+        <h3>What is Shown</h3>
+        <p>Two-weapon combat (Party-Monger + Glow-Saber-Shoot) with contextual switching, dash i-frames, and Q dance curse.</p>
+      </div>
+      <div class="card" style="flex:1">
+        <h3>MDA Explanation</h3>
+        <p><strong>Mechanics:</strong> Each weapon has distinct primary/secondary fire. Shield enemies force Party-Monger; ranged crowds favor Glow-Saber. Q rewards spatial grouping.</p>
+      </div>
+      <div class="card" style="flex:1">
+        <h3>Player Observation</h3>
+        <p>Players discover shield-break → weapon-switch loop within 30 seconds. Q-curse used as both offensive and defensive tool.</p>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div style="font-size:11px;color:var(--dim)">Live 2-Weapon + Q-Curse Mini-Arena — Press 1, 2, Space, Q</div>
+      <canvas class="arena-canvas" id="arena2" width="480" height="340"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 23: Dynamics Evidence -->
+<section class="slide" data-section="05 PROTO">
+  <h2>Prototype Evidence: Dynamics</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card">
+      <h3>Screenshot / GIF</h3>
+      <div class="drop-zone" style="min-height:160px">[DROP SCREENSHOT / GIF HERE]<br>Crowd herding → Q Dance Curse → Confetti explosion near Disco Ball</div>
+    </div>
+    <div class="card">
+      <h3>What is Shown</h3>
+      <p>Player groups 4+ enemies using dash-and-reposition, then activates Q — Endless Dance Curse. Enemies dance for 3 seconds with music notes, then explode in confetti shockwave dealing AoE damage to nearby props.</p>
+    </div>
+    <div class="card">
+      <h3>MDA Explanation</h3>
+      <p><strong>Dynamics:</strong> The crowd-herding → curse → explosion chain creates emergent spatial puzzles. Players discover that grouping enemies near objectives lets the curse explosion damage both enemies AND the objective prop simultaneously.</p>
+    </div>
+    <div class="card">
+      <h3>Player Observation</h3>
+      <p>"I realized I could drag the enemies over to the disco ball, hit Q, and when they exploded it damaged the ball too!" — Emergent dynamics matching design intent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 24: Aesthetics Evidence -->
+<section class="slide" data-section="05 PROTO">
+  <h2>Prototype Evidence: Aesthetics</h2>
+  <div class="card-grid cols-2" style="flex:1">
+    <div class="card">
+      <h3>Split Screenshot</h3>
+      <div class="drop-zone" style="min-height:160px">[DROP SPLIT SCREENSHOT HERE]<br>Left: Act 3 Danny Devil Boss (halo + fire breath)<br>Right: Manny's victory dance on chipmunk pile</div>
+    </div>
+    <div class="card">
+      <h3>What is Shown</h3>
+      <p>The aesthetic arc from dark menace (Danny's demonic form with angelic halo — satirical visual contradiction) to triumphant absurdity (Manny dancing atop defeated enemies).</p>
+    </div>
+    <div class="card">
+      <h3>MDA Explanation</h3>
+      <p><strong>Aesthetics:</strong> The game delivers on its "rockabilly rebellion" promise. Dark satirical humor (a chipmunk devil wearing a halo) creates memorable visual storytelling. The victory dance reward triggers a dopamine spike that fuels replay desire (→ Endless Rave Arena).</p>
+    </div>
+    <div class="card">
+      <h3>Player Observation</h3>
+      <p>"The boss fight felt epic, and then the victory dance made me laugh out loud." Players reported the tonal whiplash (menace → comedy) as a highlight, confirming the intended aesthetic contrast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 25: Before/Change/After + Camera Sim -->
+<section class="slide" data-section="05 PROTO">
+  <h2>Prototype Iteration Evidence</h2>
+  <div class="card-grid cols-3" style="margin-bottom:10px">
+    <div class="card">
+      <h3><span class="tag tag-magenta">Before</span></h3>
+      <p>75° overhead prototype. Sprites squished, art unreadable, lost storybook charm.</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag tag-cyan">Change</span></h3>
+      <p>Switched to 45° oblique diorama. Applied 0.7071 Y-foreshortening. Added cream sticker borders to all sprites.</p>
+    </div>
+    <div class="card" style="border-color:var(--gold)">
+      <h3><span class="tag tag-gold">After</span></h3>
+      <p>Final 45° build: upright sprites preserved, combat readable, storybook diorama achieved. Art shines.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Interactive Camera Angle Toggle</h3>
+    <div style="display:flex;gap:12px;align-items:center;justify-content:center;margin-top:8px">
+      <button class="action-btn" style="font-size:11px;padding:6px 12px" onclick="setCamAngle2(15)">15° Flat</button>
+      <button class="action-btn cyan" style="font-size:11px;padding:6px 12px" onclick="setCamAngle2(75)">75° Steep</button>
+      <button class="action-btn gold" style="font-size:11px;padding:6px 12px" onclick="setCamAngle2(45)">45° Diorama ✓</button>
+      <div class="cam-sim" id="camSim2">
+        <div class="cam-stage" id="camStage2"><div class="cam-sprite" id="camSprite2">🐿️</div></div>
+      </div>
+      <div style="font-size:12px;color:var(--dim);max-width:180px" id="camLabel2">At 45°, sprites stay upright while the floor compresses by sin(45°) = 0.7071</div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 26: Jury Review + Boss Q&A -->
+<section class="slide" data-section="06 JURY">
+  <h2>Section 06: Jury Review &amp; Reflection</h2>
+  <div style="display:flex;gap:12px;flex:1">
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="card" style="flex:1">
+        <h3 style="color:var(--cyan)">What Worked Well</h3>
+        <p>• 45° diorama camera preserves hand-drawn art beautifully<br>• Two-weapon system creates meaningful tactical choices<br>• Dance curse → explosion chain delivers satisfying crowd-control<br>• 3-Act structure provides clear progression arc<br>• Cream sticker borders became a strong visual identity</p>
+      </div>
+      <div class="card" style="flex:1">
+        <h3 style="color:var(--magenta)">Challenges &amp; Scope Trade-Offs</h3>
+        <p>• Wallet-Chucks deferred — scope cut for polish focus<br>• 5 expression sheets deferred — body language sufficed<br>• Danny's demon family lore deferred — kept boss fight focused<br>• All cuts were deliberate: ship a polished 3-Act game over a sprawling unfinished one</p>
+      </div>
+      <div class="card" style="flex:1">
+        <h3 style="color:var(--gold)">Next Steps</h3>
+        <p>• Wallet-Chucks implementation (3rd weapon)<br>• Danny's demon family expanded lore<br>• Additional enemy types for Endless Arena<br>• Mobile touch controls<br>• Steam / itch.io release</p>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+      <h3 style="text-align:center;color:var(--magenta)">⚔ FINAL BOSS: THE JURY PANEL ⚔</h3>
+      <div class="boss-hp" style="width:90%">
+        <div class="boss-hp-fill" id="bossHpFill" style="width:100%"></div>
+        <div class="boss-hp-text" id="bossHpText">2,500 / 2,500 HP</div>
+      </div>
+      <div style="font-size:11px;color:var(--dim);text-align:center;margin:4px 0">Each answered question lands a hit! Defeat the Jury Boss!</div>
+      <button class="action-btn" id="bossBtn" style="font-size:16px;padding:12px 30px" onclick="hitBoss()">⚡ ANSWER QUESTION / LAND HIT ⚡</button>
+      <div id="bossArena" style="position:relative;width:300px;height:120px;margin-top:8px">
+        <div id="bossVictory" style="display:none;text-align:center">
+          <div style="font-size:36px">🎉🏆🎊</div>
+          <div style="font-size:18px;font-weight:800;color:var(--gold);margin-top:4px">JURY DEFEATED!</div>
+          <div style="font-size:13px;color:var(--cyan)">Manny's Victory Dance!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<div id="timeline">
+  <button class="nav-btn" onclick="prevSlide()">◀</button>
+  <div class="track">
+    <div class="track-fill" id="trackFill" style="width:0%"></div>
+    <div class="checkpoints" id="checkpoints"></div>
+  </div>
+  <button class="nav-btn" onclick="nextSlide()">▶</button>
+</div>
+
+<!-- Manny Runner -->
+<svg id="manny-runner" viewBox="0 0 28 36" style="left:40px">
+  <rect x="4" y="2" width="20" height="20" rx="4" fill="#e8a050" stroke="#3a2718" stroke-width="1.5"/>
+  <circle cx="10" cy="10" r="2" fill="#222"/>
+  <circle cx="18" cy="10" r="2" fill="#222"/>
+  <rect x="8" y="14" width="12" height="3" rx="1" fill="#ff4444"/>
+  <rect x="6" y="22" width="16" height="12" rx="3" fill="#f0f0e0" stroke="#3a2718" stroke-width="1"/>
+  <rect x="6" y="22" width="16" height="4" rx="1" fill="#c0392b"/>
+</svg>
+
+</div><!-- /app -->
+
+<script>
+// === STATE ===
+let cur = 0;
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+const sections = ['COVER','GUIDE','GUIDE','01 MDA','01 MDA','01 MDA','01 MDA','02 CONCEPT','02 CONCEPT','02 CONCEPT','02 CONCEPT','03 3Cs','03 3Cs','03 3Cs','03 3Cs','04 RESEARCH','04 RESEARCH','04 RESEARCH','04 RESEARCH','05 PROTO','05 PROTO','05 PROTO','05 PROTO','05 PROTO','05 PROTO','06 JURY'];
+const sectionStarts = [0,3,7,11,15,19,25];
+let bossHP = 2500;
+let audioCtx = null, raveOsc = null, raveOn = false;
+
+// === NAVIGATION ===
+function goTo(n) {
+  if (n < 0 || n >= total) return;
+  slides[cur].classList.remove('active');
+  cur = n;
+  slides[cur].classList.add('active');
+  updateHUD();
+  sfx('click');
+  initSlideInteractives();
+}
+function nextSlide() { goTo(cur + 1); }
+function prevSlide() { goTo(cur - 1); }
+
+function updateHUD() {
+  document.getElementById('gaugeBar').style.width = ((cur + 1) / total * 100) + '%';
+  document.getElementById('sectionBadge').textContent = sections[cur];
+  document.getElementById('slideCounter').textContent = String(cur + 1).padStart(2, '0') + ' / ' + total;
+  const pct = cur / (total - 1) * 100;
+  document.getElementById('trackFill').style.width = pct + '%';
+  // Manny runner
+  const runner = document.getElementById('manny-runner');
+  const tl = document.getElementById('timeline');
+  const trackEl = tl.querySelector('.track');
+  const tRect = trackEl.getBoundingClientRect();
+  const appRect = document.getElementById('app').getBoundingClientRect();
+  const leftOff = tRect.left - appRect.left + (tRect.width * pct / 100) - 14;
+  runner.style.left = leftOff + 'px';
+  // Squash-stretch
+  runner.style.transform = 'scaleY(0.7) scaleX(1.3)';
+  setTimeout(() => runner.style.transform = 'scaleY(1.1) scaleX(0.9)', 150);
+  setTimeout(() => runner.style.transform = 'scaleY(1) scaleX(1)', 300);
+  // Checkpoints
+  const cps = document.querySelectorAll('#checkpoints .cp');
+  cps.forEach((cp, i) => {
+    const si = sectionStarts[i];
+    cp.classList.toggle('done', cur >= si);
+    cp.classList.toggle('active', cur >= si && (i === sectionStarts.length - 1 || cur < sectionStarts[i + 1]));
+  });
+}
+
+// Build checkpoints
+(function buildCPs() {
+  const wrap = document.getElementById('checkpoints');
+  for (let i = 0; i < sectionStarts.length; i++) {
+    const d = document.createElement('div');
+    d.className = 'cp';
+    d.title = ['Cover','MDA','Concept','3Cs','Research','Proto','Jury'][i];
+    wrap.appendChild(d);
+  }
+})();
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.code === 'ArrowRight' || (e.code === 'Space' && !isArenaActive())) { e.preventDefault(); nextSlide(); }
+  else if (e.code === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  else if (e.code === 'Home') { e.preventDefault(); goTo(0); }
+  else if (e.code === 'End') { e.preventDefault(); goTo(total - 1); }
+  // Arena keys handled separately
+  if (isArenaActive()) {
+    if (e.code === 'Digit1') arenaWeapon = 0;
+    if (e.code === 'Digit2') arenaWeapon = 1;
+    if (e.code === 'Space') { e.preventDefault(); arenaDash(); }
+    if (e.code === 'KeyQ') { e.preventDefault(); arenaCurse(); }
+  }
+});
+
+function isArenaActive() { return cur === 13 || cur === 21; }
+
+// === WEB AUDIO ===
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function sfx(type) {
+  try {
+    ensureAudio();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    g.gain.value = 0.08;
+    if (type === 'click') { o.frequency.value = 800; o.type = 'sine'; g.gain.value = 0.05; }
+    else if (type === 'smash') { o.frequency.value = 150; o.type = 'sawtooth'; g.gain.value = 0.1; }
+    else if (type === 'slash') { o.frequency.value = 1200; o.type = 'triangle'; g.gain.value = 0.06; }
+    else if (type === 'boom') { o.frequency.value = 80; o.type = 'square'; g.gain.value = 0.12; }
+    else if (type === 'disco') { o.frequency.value = 440; o.type = 'sine'; g.gain.value = 0.08; }
+    else if (type === 'victory') { o.frequency.value = 523; o.type = 'sine'; g.gain.value = 0.1; }
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+    o.stop(audioCtx.currentTime + 0.25);
+  } catch(e) {}
+}
+
+function toggleRave() {
+  ensureAudio();
+  const btn = document.getElementById('btnRave');
+  if (raveOn) {
+    raveOsc.stop(); raveOsc = null; raveOn = false;
+    btn.classList.remove('active'); btn.textContent = '♫ RAVE BEAT';
+  } else {
+    raveOsc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    raveOsc.connect(g); g.connect(audioCtx.destination);
+    raveOsc.type = 'sawtooth'; raveOsc.frequency.value = 110;
+    g.gain.value = 0.03;
+    const lfo = audioCtx.createOscillator();
+    const lfoG = audioCtx.createGain();
+    lfo.frequency.value = 4; lfo.connect(lfoG);
+    lfoG.gain.value = 30; lfoG.connect(raveOsc.frequency);
+    lfo.start(); raveOsc.start();
+    raveOn = true;
+    btn.classList.add('active'); btn.textContent = '♫ STOP BEAT';
+  }
+}
+
+// === PARTICLES ===
+function spawnParticles(el, count, colors) {
+  const app = document.getElementById('app');
+  const r = el.getBoundingClientRect();
+  const ar = app.getBoundingClientRect();
+  const cx = r.left - ar.left + r.width / 2;
+  const cy = r.top - ar.top + r.height / 2;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const sz = 4 + Math.random() * 8;
+    p.style.width = sz + 'px'; p.style.height = sz + 'px';
+    p.style.left = cx + 'px'; p.style.top = cy + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    app.appendChild(p);
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 40 + Math.random() * 120;
+    const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist;
+    p.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx}px,${dy}px) scale(0)`, opacity: 0 }
+    ], { duration: 500 + Math.random() * 400, easing: 'ease-out' }).onfinish = () => p.remove();
+  }
+}
+
+function crashParty(btn) {
+  sfx('boom');
+  const app = document.getElementById('app');
+  app.classList.add('shaking');
+  setTimeout(() => app.classList.remove('shaking'), 400);
+  spawnParticles(btn, 40, ['var(--gold)', 'var(--magenta)', 'var(--cyan)', '#ff4444', '#44ff44']);
+}
+
+function smashSeal(seal, wrapId) {
+  sfx('smash');
+  const app = document.getElementById('app');
+  app.classList.add('shaking');
+  setTimeout(() => app.classList.remove('shaking'), 300);
+  spawnParticles(seal, 25, ['#FFB800', '#cc8800', '#fff', '#ff8800']);
+  seal.classList.add('smashed');
+  const wrap = document.getElementById(wrapId);
+  const reveal = wrap.querySelector('.reveal-content');
+  if (reveal) reveal.classList.add('shown');
+}
+
+// === GAMEPLAY LOOP HIGHLIGHT ===
+function highlightLoop(which) {
+  ['micro', 'core', 'macro'].forEach(l => {
+    const el = document.getElementById('loop-' + l);
+    if (l === which) {
+      el.style.borderColor = l === 'micro' ? 'var(--magenta)' : l === 'core' ? 'var(--cyan)' : 'var(--gold)';
+      el.style.boxShadow = `0 0 20px ${l === 'micro' ? 'rgba(255,42,133,.4)' : l === 'core' ? 'rgba(0,240,255,.4)' : 'rgba(255,184,0,.4)'}`;
+      el.style.transform = 'scale(1.03)';
+    } else {
+      el.style.borderColor = 'var(--wood2)';
+      el.style.boxShadow = 'none';
+      el.style.transform = 'scale(1)';
+    }
+  });
+  sfx('click');
+}
+
+// === CAMERA ANGLE SIM ===
+function setCamAngle(deg) { _setCam(deg, 'camStage1', 'camSprite1', 'camLabel1'); }
+function setCamAngle2(deg) { _setCam(deg, 'camStage2', 'camSprite2', 'camLabel2'); }
+function _setCam(deg, stageId, spriteId, labelId) {
+  const stage = document.getElementById(stageId);
+  const sprite = document.getElementById(spriteId);
+  const label = document.getElementById(labelId);
+  const rad = deg * Math.PI / 180;
+  stage.style.transform = `rotateX(${deg}deg)`;
+  const spriteScale = deg > 60 ? 0.4 : deg < 30 ? 0.9 : 0.75;
+  sprite.style.transform = `rotateX(-${deg}deg) scaleY(${1 / Math.max(0.3, Math.sin(rad))})`;
+  sprite.style.height = (80 * Math.min(1, 1.2 - deg / 100)) + 'px';
+  const labels = {
+    15: '15° Flat: sprites nearly full-size but no depth perception. Floor barely visible.',
+    45: '45° Diorama ✓: sin(45°)=0.7071 foreshortening. Sprites upright, floor readable. BEST.',
+    75: '75° Steep: extreme foreshorten, sprites squished to 26%. Art unreadable.'
+  };
+  label.textContent = labels[deg] || '';
+  sfx('click');
+}
+
+// === COMBAT MINI-ARENA ===
+let arenaWeapon = 0;
+let arenaPlayer = { x: 240, y: 200, vx: 0, vy: 0, dashing: false, dashT: 0, cursing: false, curseT: 0 };
+let arenaEnemies = [];
+let arenaParticles = [];
+let arenaSlashes = [];
+let arenaActive = false;
+
+function initArena(canvasId) {
+  arenaPlayer = { x: 240, y: 200, vx: 0, vy: 0, dashing: false, dashT: 0, cursing: false, curseT: 0, atkT: 0 };
+  arenaEnemies = [];
+  for (let i = 0; i < 4; i++) {
+    arenaEnemies.push({
+      x: 80 + Math.random() * 320, y: 80 + Math.random() * 200,
+      hp: 40, alive: true, dancing: false, danceT: 0, type: i < 2 ? 0 : 1
+    });
+  }
+  arenaParticles = [];
+  arenaSlashes = [];
+  arenaActive = true;
+}
+
+function arenaDash() {
+  if (!arenaActive || arenaPlayer.dashing) return;
+  arenaPlayer.dashing = true;
+  arenaPlayer.dashT = 0.25;
+  arenaPlayer.vx = 200;
+  sfx('slash');
+}
+
+function arenaCurse() {
+  if (!arenaActive || arenaPlayer.cursing) return;
+  arenaPlayer.cursing = true;
+  arenaPlayer.curseT = 2.0;
+  sfx('disco');
+  arenaEnemies.forEach(e => {
+    if (e.alive && Math.hypot(e.x - arenaPlayer.x, e.y - arenaPlayer.y) < 150) {
+      e.dancing = true;
+      e.danceT = 2.0;
+    }
+  });
+}
+
+function arenaAttack(canvasId) {
+  if (!arenaActive || arenaPlayer.atkT > 0) return;
+  arenaPlayer.atkT = 0.2;
+  const range = arenaWeapon === 0 ? 60 : 80;
+  arenaEnemies.forEach(e => {
+    if (e.alive && !e.dancing && Math.hypot(e.x - arenaPlayer.x, e.y - arenaPlayer.y) < range) {
+      e.hp -= arenaWeapon === 0 ? 15 : 10;
+      if (e.hp <= 0) { e.alive = false; spawnArenaParticles(e.x, e.y, 8); }
+    }
+  });
+  arenaSlashes.push({ x: arenaPlayer.x + 25, y: arenaPlayer.y, t: 0.2, w: arenaWeapon });
+  sfx(arenaWeapon === 0 ? 'slash' : 'click');
+}
+
+function spawnArenaParticles(x, y, n) {
+  for (let i = 0; i < n; i++) {
+    arenaParticles.push({
+      x, y, vx: (Math.random() - 0.5) * 200, vy: (Math.random() - 0.5) * 200 - 50,
+      life: 0.5, color: ['#FFB800', '#FF2A85', '#00F0FF'][Math.floor(Math.random() * 3)]
+    });
+  }
+}
+
+function tickArena(dt, ctx, w, h) {
+  // Player
+  if (arenaPlayer.dashing) {
+    arenaPlayer.dashT -= dt;
+    arenaPlayer.x += arenaPlayer.vx * dt;
+    if (arenaPlayer.dashT <= 0) { arenaPlayer.dashing = false; arenaPlayer.vx = 0; }
+  }
+  if (arenaPlayer.atkT > 0) arenaPlayer.atkT -= dt;
+  arenaPlayer.x = Math.max(20, Math.min(w - 20, arenaPlayer.x));
+
+  // Curse
+  if (arenaPlayer.cursing) {
+    arenaPlayer.curseT -= dt;
+    if (arenaPlayer.curseT <= 0) {
+      arenaPlayer.cursing = false;
+      arenaEnemies.forEach(e => {
+        if (e.dancing) {
+          e.dancing = false; e.alive = false;
+          spawnArenaParticles(e.x, e.y, 12);
+          sfx('boom');
+        }
+      });
+    }
+  }
+
+  // Enemies
+  arenaEnemies.forEach(e => {
+    if (!e.alive) return;
+    if (e.dancing) { e.danceT -= dt; return; }
+    const dx = arenaPlayer.x - e.x, dy = arenaPlayer.y - e.y;
+    const d = Math.hypot(dx, dy);
+    if (d > 5) { e.x += dx / d * 40 * dt; e.y += dy / d * 40 * dt; }
+  });
+
+  // Slashes
+  arenaSlashes = arenaSlashes.filter(s => { s.t -= dt; return s.t > 0; });
+
+  // Particles
+  arenaParticles = arenaParticles.filter(p => {
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 200 * dt; p.life -= dt;
+    return p.life > 0;
+  });
+
+  // Respawn enemies
+  if (arenaEnemies.every(e => !e.alive)) {
+    for (let i = 0; i < 4; i++) {
+      arenaEnemies.push({
+        x: 40 + Math.random() * (w - 80), y: 40 + Math.random() * (h - 80),
+        hp: 40, alive: true, dancing: false, danceT: 0, type: i < 2 ? 0 : 1
+      });
+    }
+  }
+
+  // === DRAW ===
+  ctx.clearRect(0, 0, w, h);
+  // Floor
+  ctx.fillStyle = '#1a1520';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#2a2530';
+  for (let i = 0; i < w; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke(); }
+  for (let i = 0; i < h; i += 40) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(w, i); ctx.stroke(); }
+
+  // Curse aura
+  if (arenaPlayer.cursing) {
+    ctx.beginPath();
+    ctx.arc(arenaPlayer.x, arenaPlayer.y, 150, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,0,255,${0.08 + Math.sin(Date.now() / 100) * 0.04})`;
+    ctx.fill();
+    ctx.strokeStyle = '#ff00ff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  // Enemies
+  arenaEnemies.forEach(e => {
+    if (!e.alive) return;
+    // Shadow
+    ctx.beginPath();
+    ctx.ellipse(e.x, e.y + 12, 12, 5, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,0,0,.3)';
+    ctx.fill();
+    // Body
+    const wobble = e.dancing ? Math.sin(Date.now() / 80) * 8 : 0;
+    ctx.save();
+    ctx.translate(e.x + wobble, e.y);
+    if (e.dancing) ctx.rotate(Math.sin(Date.now() / 100) * 0.2);
+    const ec = e.type === 0 ? '#c09040' : '#444';
+    ctx.fillStyle = ec;
+    ctx.beginPath();
+    ctx.roundRect(-10, -20, 20, 24, 4);
+    ctx.fill();
+    ctx.strokeStyle = '#FFF7E6';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // Eyes
+    ctx.fillStyle = e.dancing ? '#ff00ff' : '#fff';
+    ctx.fillRect(-6, -16, 4, 4);
+    ctx.fillRect(2, -16, 4, 4);
+    // Music notes
+    if (e.dancing) {
+      ctx.fillStyle = '#ff00ff';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('♪', -15 + Math.sin(Date.now()/200)*5, -25 + Math.sin(Date.now()/150)*3);
+      ctx.fillText('♫', 8 + Math.cos(Date.now()/180)*5, -28 + Math.cos(Date.now()/160)*3);
+    }
+    ctx.restore();
+    // HP
+    if (e.hp < 40 && e.alive) {
+      ctx.fillStyle = '#333';
+      ctx.fillRect(e.x - 12, e.y - 28, 24, 4);
+      ctx.fillStyle = '#0f0';
+      ctx.fillRect(e.x - 12, e.y - 28, 24 * (e.hp / 40), 4);
+    }
+  });
+
+  // Player
+  ctx.save();
+  ctx.translate(arenaPlayer.x, arenaPlayer.y);
+  if (arenaPlayer.dashing) ctx.globalAlpha = 0.5;
+  // Shadow
+  ctx.beginPath();
+  ctx.ellipse(0, 14, 14, 6, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(0,0,0,.4)';
+  ctx.fill();
+  // Body
+  ctx.fillStyle = '#e8a050';
+  ctx.beginPath();
+  ctx.roundRect(-12, -24, 24, 28, 5);
+  ctx.fill();
+  ctx.strokeStyle = '#FFF7E6';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  // Eyes
+  ctx.fillStyle = '#222';
+  ctx.fillRect(-7, -18, 5, 5);
+  ctx.fillRect(2, -18, 5, 5);
+  // Weapon indicator
+  ctx.fillStyle = arenaWeapon === 0 ? '#ff8800' : '#00ffff';
+  ctx.fillRect(-8, 0, 16, 3);
+  ctx.restore();
+
+  // Slashes
+  arenaSlashes.forEach(s => {
+    ctx.save();
+    ctx.translate(s.x, s.y);
+    ctx.rotate(Math.random() * 0.5);
+    ctx.strokeStyle = s.w === 0 ? '#ff8800' : '#00ffff';
+    ctx.lineWidth = 3;
+    ctx.globalAlpha = s.t / 0.2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 30, -0.5, 0.5);
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Particles
+  arenaParticles.forEach(p => {
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.life / 0.5;
+    ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+    ctx.globalAlpha = 1;
+  });
+
+  // HUD
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 11px sans-serif';
+  ctx.fillText('Weapon: ' + (arenaWeapon === 0 ? 'Party-Monger [1]' : 'Glow-Saber-Shoot [2]'), 8, 16);
+  ctx.fillStyle = '#888';
+  ctx.font = '10px sans-serif';
+  ctx.fillText('Space=Dash  Q=Dance Curse  Click=Attack', 8, h - 8);
+}
+
+// Arena loop
+let lastArenaTime = 0;
+function arenaLoop(ts) {
+  const dt = Math.min((ts - lastArenaTime) / 1000, 0.05);
+  lastArenaTime = ts;
+  if (isArenaActive() && arenaActive) {
+    const id = cur === 13 ? 'arena1' : 'arena2';
+    const c = document.getElementById(id);
+    if (c) {
+      const ctx = c.getContext('2d');
+      tickArena(dt, ctx, c.width, c.height);
+    }
+  }
+  requestAnimationFrame(arenaLoop);
+}
+
+function initSlideInteractives() {
+  if (cur === 13 || cur === 21) {
+    const id = cur === 13 ? 'arena1' : 'arena2';
+    initArena(id);
+    const c = document.getElementById(id);
+    if (c) {
+      c.onclick = () => arenaAttack(id);
+    }
+  }
+}
+
+// === BOSS Q&A ===
+function hitBoss() {
+  if (bossHP <= 0) return;
+  bossHP -= 500;
+  if (bossHP < 0) bossHP = 0;
+  document.getElementById('bossHpFill').style.width = (bossHP / 2500 * 100) + '%';
+  document.getElementById('bossHpText').textContent = bossHP + ' / 2,500 HP';
+  sfx('smash');
+
+  // Screen shake
+  const app = document.getElementById('app');
+  app.classList.add('shaking');
+  setTimeout(() => app.classList.remove('shaking'), 400);
+
+  // Damage number
+  const btn = document.getElementById('bossBtn');
+  const dmg = document.createElement('div');
+  dmg.className = 'dmg-num';
+  dmg.textContent = '-500!';
+  const br = btn.getBoundingClientRect();
+  const ar = app.getBoundingClientRect();
+  dmg.style.left = (br.left - ar.left + br.width / 2 - 30 + Math.random() * 20) + 'px';
+  dmg.style.top = (br.top - ar.top - 20) + 'px';
+  app.appendChild(dmg);
+  setTimeout(() => dmg.remove(), 1000);
+
+  spawnParticles(btn, 20, ['#FF2A85', '#FFB800', '#00F0FF', '#ff4444']);
+
+  if (bossHP <= 0) {
+    document.getElementById('bossBtn').style.display = 'none';
+    document.getElementById('bossVictory').style.display = 'block';
+    sfx('victory');
+    // Victory confetti
+    for (let i = 0; i < 5; i++) {
+      setTimeout(() => {
+        spawnParticles(document.getElementById('bossVictory'), 30,
+          ['#FFB800', '#FF2A85', '#00F0FF', '#44ff44', '#ff4444', '#fff']);
+      }, i * 300);
+    }
+  }
+}
+
+// === INIT ===
+slides[0].classList.add('active');
+updateHUD();
+requestAnimationFrame(arenaLoop);
+</script>
+</body>
+</html>

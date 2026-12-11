@@ -30,8 +30,8 @@ const W = 1280, H = 720;
 const FORESHORTEN = 0.7071;
 const PLAY_AREA = { left: 80, right: W - 80, top: 180, bottom: H - 80 };
 
-const WEAPON_NAMES = ['The Party-Monger', 'Wallet-Chucks', 'Glow-Saber-Shoot'];
-const WEAPON_COLORS = [['#ff8800','#ffcc00'],['#c0c0c0','#888888'],['#00ffff','#ff00ff']];
+const WEAPON_NAMES = ['The Party-Monger', 'Glow-Saber-Shoot'];
+const WEAPON_COLORS = [['#ff8800','#ffcc00'],['#00ffff','#ff00ff']];
 
 // ============================================================
 // ASSET LOADER + CHROMA KEY
@@ -59,7 +59,13 @@ const ASSET_LIST = {
   weaponW1: 'Party Monger.png',
   weaponW3: 'Glow-Saber-Shoot.png',
   discoBall: 'Disco Ball.png',
-  bassSystem: 'Sound Bass System.png'
+  bassSystem: 'Sound Bass System.png',
+  mannyDefeat: 'Manny Defeated Pose.webp',
+  dannyFireAnim: 'Danny Fire Breath Animation.webp',
+  mannyPunchAtk: 'Manny Punch Attack Pose.webp',
+  securityDefeat: 'Security Chipmunk Defeated.webp',
+  securityAtk: 'Security Chipmunk Attack Pose.webp',
+  bouncerAtk: 'Bouncer Chipmunk Attack Pose.webp'
 };
 
 const AUDIO_LIST = {
@@ -479,7 +485,7 @@ class Player extends Entity {
     this.spriteW = 80; this.spriteH = 100;
     this.speed = 220;
     this.weapon = 0;
-    this.weaponsUnlocked = [true, false, false];
+    this.weaponsUnlocked = [true, false];
     this.dashTimer = 0;
     this.dashCooldown = 0;
     this.dashDirX = 0; this.dashDirY = 0;
@@ -497,44 +503,30 @@ class Player extends Entity {
     this.projectiles = [];
     this.isAttacking = false;
     this.attackType = 'none';
+    this._deathFade = 0;
   }
 
   update(dt, input, game) {
     this.baseUpdate(dt);
     if (!this.alive) return;
 
-    // Weapon switching
+    // Weapon switching (2 weapons only)
     if (input.isDown('Digit1') && this.weaponsUnlocked[0]) this.weapon = 0;
     if (input.isDown('Digit2') && this.weaponsUnlocked[1]) this.weapon = 1;
-    if (input.isDown('Digit3') && this.weaponsUnlocked[2]) this.weapon = 2;
-    if (input.isDown('Tab') && !this._tabHeld) {
-      this._tabHeld = true;
-      let next = (this.weapon + 1) % 3;
-      while (!this.weaponsUnlocked[next] && next !== this.weapon) next = (next + 1) % 3;
-      this.weapon = next;
-    }
-    if (!input.isDown('Tab')) this._tabHeld = false;
     if (input.wheelDelta !== 0) {
-      let next = this.weapon;
-      const dir = input.wheelDelta > 0 ? 1 : -1;
-      for (let i = 0; i < 3; i++) {
-        next = ((next + dir) + 3) % 3;
-        if (this.weaponsUnlocked[next]) break;
-      }
-      this.weapon = next;
+      const other = this.weapon === 0 ? 1 : 0;
+      if (this.weaponsUnlocked[other]) this.weapon = other;
     }
 
     // Update sprite based on weapon
-    if (this.isAttacking) {
-      if (this.weapon === 0) this.spriteKey = 'mannyW1Atk';
-      else if (this.weapon === 2) this.spriteKey = 'mannyW3Atk';
-      else this.spriteKey = 'mannyPowerup';
-    } else if (this.curseActive) {
+    if (this.curseActive) {
       this.spriteKey = 'mannyPowerup';
+    } else if (this.isAttacking) {
+      if (this.weapon === 0) this.spriteKey = 'mannyW1Atk';
+      else this.spriteKey = 'mannyW3Atk';
     } else {
       if (this.weapon === 0) this.spriteKey = 'mannyW1Idle';
-      else if (this.weapon === 2) this.spriteKey = 'mannyW3Idle';
-      else this.spriteKey = 'mannyIdle';
+      else this.spriteKey = 'mannyW3Idle';
     }
 
     // Cooldowns
@@ -617,12 +609,12 @@ class Player extends Entity {
     // Dance curse (Q)
     if (input.isDown('KeyQ') && this.curseCooldown <= 0 && !this.curseActive) {
       this.curseActive = true;
-      this.curseTimer = 3.0;
+      this.curseTimer = 5.0;
       this.curseX = this.x;
       this.curseY = this.y;
       this.curseCooldown = 15.0;
       game.audio.playSFX('dancePower');
-      game.applyCurse(this.x, this.y, 160);
+      game.applyCurse(this.x, this.y, 180);
     }
 
     // Attack inputs
@@ -671,13 +663,6 @@ class Player extends Entity {
           angle: this.facingRight ? 0 : Math.PI, spread: 0.8
         });
         game.slashEffects.push({ x: this.x + dirX * 30, y: this.y - 30, timer: 0.2, angle: this.attackCombo * 0.6 - 0.6, color: '#ff8800', radius: 60, dirX });
-      } else if (this.weapon === 1) {
-        // Wallet-Chucks wide arc
-        this.attackTimer = 0.3;
-        this.attackCooldown = 0.2;
-        this.attackHitbox = { x: this.x, y: this.y - 20, w: 100, h: 100, dmg: 20, type: 'arc', circular: true };
-        game.audio.playSFX('atkW2');
-        game.slashEffects.push({ x: this.x, y: this.y - 20, timer: 0.3, angle: 0, color: '#c0c0c0', radius: 90, type: 'chain', dirX });
       } else {
         // Glow-Saber-Shoot rapid slash
         this.attackTimer = 0.15;
@@ -699,14 +684,6 @@ class Player extends Entity {
           colors: ['#ff8800','#ffcc00','#fff'], speed: 150, life: 0.4, size: 8, gravity: 200
         });
         game.shockwaves.push({ x: this.x + dirX * 30, y: this.y, radius: 0, maxRadius: 100, speed: 300, color: '#ff8800', alpha: 1 });
-      } else if (this.weapon === 1) {
-        // Chain throw
-        this.specialTimer = 0.5;
-        this.specialCooldown = 1.5;
-        const angle = Math.atan2(game.input.mouse.y - this.y, game.input.mouse.x - this.x);
-        this.attackHitbox = { x: this.x + Math.cos(angle) * 80, y: this.y + Math.sin(angle) * 80, w: 60, h: 40, dmg: 25, type: 'stun', stun: 1.0 };
-        game.audio.playSFX('atkW2');
-        game.chainEffects.push({ sx: this.x, sy: this.y - 30, ex: this.x + Math.cos(angle) * 140, ey: this.y + Math.sin(angle) * 140 - 30, timer: 0.4 });
       } else {
         // Gun bolt
         this.specialTimer = 0.2;
@@ -719,6 +696,18 @@ class Player extends Entity {
   }
 
   draw(ctx) {
+    // Dead player - show defeat sprite
+    if (!this.alive) {
+      if (assets.mannyDefeat) {
+        const fadeAlpha = Math.max(0.3, 1 - this._deathFade);
+        ctx.save();
+        ctx.globalAlpha = fadeAlpha;
+        drawSprite(ctx, assets.mannyDefeat, this.x, this.y, this.spriteW + 20, this.spriteH + 20, !this.facingRight);
+        ctx.restore();
+      }
+      return;
+    }
+
     // Afterimages
     for (const ai of this.afterimages) {
       ctx.globalAlpha = ai.alpha * 0.4;
@@ -729,7 +718,7 @@ class Player extends Entity {
     // Curse ring
     if (this.curseActive) {
       const pulse = 1 + Math.sin(this.animTime * 15) * 0.15;
-      const prog = 1 - this.curseTimer / 3;
+      const prog = 1 - this.curseTimer / 5;
       ctx.strokeStyle = `rgba(255,0,200,${0.6 + Math.sin(this.animTime * 20) * 0.3})`;
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -791,21 +780,23 @@ class EnemyBase extends Entity {
     this.danceTimer = 0;
     this.shieldHp = 0;
     this.hasShield = false;
-    this.aggroRange = 250;
+    this.aggroRange = 2000;
     this.damage = 8;
+    this.deathTimer = 0;
   }
 
   update(dt, player) {
     this.baseUpdate(dt);
-    if (!this.alive) return;
+    if (!this.alive) {
+      if (this.deathTimer > 0) this.deathTimer -= dt;
+      return;
+    }
     if (this.atkCooldown > 0) this.atkCooldown -= dt;
 
     // Dancing (cursed)
     if (this.dancing) {
-      this.danceTimer -= dt;
       this.state = 'dance';
       this.animTime += dt * 3;
-      if (this.danceTimer <= 0) this.dancing = false;
       return;
     }
 
@@ -817,10 +808,7 @@ class EnemyBase extends Entity {
     }
 
     const d = dist(this, player);
-
-    if (d < this.aggroRange || this.hp < this.maxHp) {
-      this.aiState = 'chase';
-    }
+    this.aiState = 'chase';
 
     if (this.atkTimer > 0) {
       this.atkTimer -= dt;
@@ -858,7 +846,31 @@ class EnemyBase extends Entity {
     return null;
   }
 
+  getActiveSprite() {
+    if (this.state === 'attack') {
+      if (this.type === 'security' && assets.securityAtk) return 'securityAtk';
+      if (this.type === 'bouncer' && assets.bouncerAtk) return 'bouncerAtk';
+    }
+    return this.spriteKey;
+  }
+
+  getDeathSprite() {
+    if (this.type === 'security' && assets.securityDefeat) return 'securityDefeat';
+    return null;
+  }
+
   draw(ctx) {
+    // Draw death animation
+    if (!this.alive && this.deathTimer > 0) {
+      const deathSprite = this.getDeathSprite();
+      if (deathSprite) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, this.deathTimer / 0.5);
+        drawSprite(ctx, assets[deathSprite], this.x, this.y, this.spriteW, this.spriteH, !this.facingRight);
+        ctx.restore();
+      }
+      return;
+    }
     if (!this.alive) return;
     if (this.dancing) {
       // Dance animation
@@ -873,6 +885,10 @@ class EnemyBase extends Entity {
       return;
     }
 
+    // Use attack sprite when in attack state
+    const origSprite = this.spriteKey;
+    this.spriteKey = this.getActiveSprite();
+
     // Shield for bouncers
     if (this.hasShield && this.shieldHp > 0) {
       ctx.fillStyle = 'rgba(100,100,255,0.3)';
@@ -886,6 +902,7 @@ class EnemyBase extends Entity {
     }
 
     this.drawBase(ctx);
+    this.spriteKey = origSprite;
 
     // HP bar
     if (this.hp < this.maxHp && this.alive) {
@@ -910,7 +927,9 @@ class EnemyBase extends Entity {
       this.hitFlash = 0.2;
       return true;
     }
-    return super.takeDamage(dmg, knockX, knockY);
+    const result = super.takeDamage(dmg, knockX, knockY);
+    if (!this.alive) this.deathTimer = 1.0;
+    return result;
   }
 }
 
@@ -919,7 +938,7 @@ class CivilianChipmunk extends EnemyBase {
     super(x, y, 40, 'civilian', 'civilian');
     this.speed = 110;
     this.damage = 8;
-    this.aggroRange = 220;
+    this.aggroRange = 2000;
   }
 }
 
@@ -928,7 +947,7 @@ class SecurityChipmunk extends EnemyBase {
     super(x, y, 60, 'security', 'security');
     this.speed = 90;
     this.damage = 10;
-    this.aggroRange = 300;
+    this.aggroRange = 2000;
     this.shootCooldown = 0;
     this.shootRange = 250;
   }
@@ -955,7 +974,7 @@ class BouncerChipmunk extends EnemyBase {
     this.hasShield = true;
     this.shieldHp = 50;
     this.spriteW = 80; this.spriteH = 100;
-    this.aggroRange = 200;
+    this.aggroRange = 2000;
   }
 }
 
@@ -966,8 +985,8 @@ class Prop {
   constructor(x, y, hp, spriteKey, name) {
     this.x = x; this.y = y; this.hp = this.maxHp = hp;
     this.spriteKey = spriteKey; this.name = name;
-    this.alive = true; this.hitFlash = 0; this.size = 50;
-    this.spriteW = 90; this.spriteH = 90;
+    this.alive = true; this.hitFlash = 0; this.size = 70;
+    this.spriteW = 160; this.spriteH = 160;
     this.animTime = Math.random() * 100;
   }
 
@@ -1258,8 +1277,21 @@ class DannyBoss {
     this._drawHand(ctx, this.leftHand);
     this._drawHand(ctx, this.rightHand);
 
-    // Fire breath
+    // Fire breath with animated sprite
     if (this.fireBreathing) {
+      const fireAnim = assets.dannyFireAnim;
+      if (fireAnim) {
+        const totalW = fireAnim.width || fireAnim.naturalWidth;
+        const totalH = fireAnim.height || fireAnim.naturalHeight;
+        const frameW = Math.floor(totalW / 5);
+        const frameIdx = Math.floor(this.animTime * 8) % 5;
+        const drawW = 140, drawH = 140;
+        ctx.save();
+        ctx.translate(this.headX, this.headY + 80);
+        ctx.rotate(this.fireAngle);
+        ctx.drawImage(fireAnim, frameIdx * frameW, 0, frameW, totalH, 0, -drawH/2, drawW, drawH);
+        ctx.restore();
+      }
       for (const fp of this.fireParticles) {
         const a = fp.life / fp.maxLife;
         const r = 8 + (1 - a) * 15;
@@ -1413,6 +1445,24 @@ class Game {
 
     this.bgKey = 'bg1';
     this.time = 0;
+    this._titleTabHeld = false;
+
+    // Dev console
+    this.devTabOpen = false;
+    this.devUnlocked = false;
+    this.devCodeBuffer = [];
+    this.devCodeTarget = ['/', '`', '~', '`', '\\'];
+    this.cheats = { infiniteHP: false, infinitePower: false, clipping: false, clippingLevel: 1 };
+    this._devKeyHandler = (e) => {
+      if (this.devTabOpen && !this.devUnlocked) {
+        this.devCodeBuffer.push(e.key);
+        if (this.devCodeBuffer.length > 5) this.devCodeBuffer.shift();
+        if (this.devCodeBuffer.length === 5 && this.devCodeBuffer.every((k, i) => k === this.devCodeTarget[i])) {
+          this.devUnlocked = true;
+        }
+      }
+    };
+    window.addEventListener('keypress', this._devKeyHandler);
   }
 
   start() {
@@ -1421,6 +1471,10 @@ class Game {
   }
 
   startCampaign() {
+    if (this.cheats.clipping) {
+      this.loadLevel(this.cheats.clippingLevel);
+      return;
+    }
     this.level = 1;
     this.loadLevel(1);
   }
@@ -1460,7 +1514,7 @@ class Game {
     if (level === 1) {
       this.bgKey = 'bg1';
       this.player.weapon = 0;
-      this.player.weaponsUnlocked = [true, false, false];
+      this.player.weaponsUnlocked = [true, false];
       for (let i = 0; i < 4; i++) this.enemies.push(new CivilianChipmunk(200 + Math.random() * 800, 250 + Math.random() * 300));
       for (let i = 0; i < 2; i++) this.enemies.push(new SecurityChipmunk(300 + Math.random() * 600, 250 + Math.random() * 300));
       this.props.push(new Prop(W / 2, 300, 150, 'discoBall', 'Giant Walnut Disco Ball'));
@@ -1468,7 +1522,7 @@ class Game {
       this.audio.playMusic('bgm1');
     } else if (level === 2) {
       this.bgKey = 'bg2';
-      this.player.weaponsUnlocked[1] = true;
+      this.player.weaponsUnlocked = [true, true];
       for (let i = 0; i < 4; i++) this.enemies.push(new CivilianChipmunk(200 + Math.random() * 800, 250 + Math.random() * 300));
       for (let i = 0; i < 4; i++) this.enemies.push(new SecurityChipmunk(200 + Math.random() * 800, 250 + Math.random() * 300));
       for (let i = 0; i < 2; i++) this.enemies.push(new BouncerChipmunk(400 + Math.random() * 400, 300 + Math.random() * 200));
@@ -1477,13 +1531,13 @@ class Game {
       this.audio.playMusic('bgm2');
     } else if (level === 3) {
       this.bgKey = 'bg3';
-      this.player.weaponsUnlocked[2] = true;
+      this.player.weaponsUnlocked = [true, true];
       this.boss = new DannyBoss();
       this.state = 'playing';
       this.audio.playMusic('bgm3');
     } else if (level === 4) {
       this.bgKey = 'bgArena';
-      this.player.weaponsUnlocked = [true, true, true];
+      this.player.weaponsUnlocked = [true, true];
       this.state = 'playing';
       this.waveCount = 0;
       this.spawnEndlessWave();
@@ -1521,25 +1575,27 @@ class Game {
     for (const e of this.enemies) {
       if (e.alive && dist(e, { x, y }) < radius) {
         e.dancing = true;
-        e.danceTimer = 3.0;
       }
     }
   }
 
   triggerCurseExplosion(x, y) {
-    this.screenShake = 0.3;
+    this.screenShake = 0.4;
     this.audio.synthSFX('explosion');
-    this.particles.emit(x, y, 30, { colors: ['#ff00ff','#ffcc00','#ff4400','#00ffff'], speed: 250, life: 0.6, size: 8, gravity: 150, type: 'confetti' });
-    this.particles.emit(x, y, 10, { colors: ['#ff00ff','#ffcc00'], speed: 80, life: 1.0, size: 6, type: 'note' });
-    this.shockwaves.push({ x, y, radius: 0, maxRadius: 180, speed: 350, color: '#ff00ff', alpha: 1 });
+    this.particles.emit(x, y, 40, { colors: ['#ff00ff','#ffcc00','#ff4400','#00ffff'], speed: 250, life: 0.8, size: 8, gravity: 150, type: 'confetti' });
+    this.particles.emit(x, y, 15, { colors: ['#ff00ff','#ffcc00'], speed: 80, life: 1.0, size: 6, type: 'note' });
+    this.shockwaves.push({ x, y, radius: 0, maxRadius: 220, speed: 400, color: '#ff00ff', alpha: 1 });
 
     for (const e of this.enemies) {
-      if (e.alive && dist(e, { x, y }) < 180) {
+      if (e.alive && e.dancing) {
         e.dancing = false;
-        const dx = e.x - x, dy = e.y - y;
-        e.takeDamage(50, dx * 0.3, dy * 0.3);
-        this.addDamageNumber(e.x, e.y - 50, 50, '#ff00ff');
-        this.particles.emit(e.x, e.y, 10, { colors: ['#ff0','#f80','#f00'], speed: 150, life: 0.3, size: 5, type: 'star' });
+        e.hp = 0;
+        e.alive = false;
+        e.state = 'dead';
+        e.deathTimer = 1.0;
+        this.addDamageNumber(e.x, e.y - 50, 'DEATH!', '#ff00ff');
+        this.particles.emit(e.x, e.y, 15, { colors: ['#ff0','#f80','#f00','#ff00ff'], speed: 200, life: 0.5, size: 6, type: 'star' });
+        this.particles.emit(e.x, e.y, 8, { colors: ['#ff00ff','#ffcc00'], speed: 100, life: 0.6, size: 5, type: 'confetti' });
       }
     }
   }
@@ -1552,9 +1608,54 @@ class Game {
     this.time += dt;
 
     if (this.state === 'title') {
+      // TAB toggle dev panel
+      if (this.input.isDown('Tab') && !this._titleTabHeld) {
+        this._titleTabHeld = true;
+        this.devTabOpen = !this.devTabOpen;
+        if (!this.devTabOpen) this.devCodeBuffer = [];
+      }
+      if (!this.input.isDown('Tab')) this._titleTabHeld = false;
+
       if (this.input.mouse.leftClick) {
         const mx = this.input.mouse.x, my = this.input.mouse.y;
-        // Check buttons
+
+        // Dev console clicks
+        if (this.devTabOpen && this.devUnlocked && mx > W - 280) {
+          const px = W - 280, py = 30;
+          const tx = px + 15;
+          let ty = py + 55;
+          // Infinite HP toggle
+          if (my > ty && my < ty + 30) this.cheats.infiniteHP = !this.cheats.infiniteHP;
+          ty += 38;
+          // Infinite Powerup toggle
+          if (my > ty && my < ty + 30) this.cheats.infinitePower = !this.cheats.infinitePower;
+          ty += 38;
+          // Clipping toggle
+          if (my > ty && my < ty + 30) this.cheats.clipping = !this.cheats.clipping;
+          ty += 38;
+          // Clipping level buttons
+          if (this.cheats.clipping && my > ty && my < ty + 30) {
+            if (mx > tx && mx < tx + 55) this.cheats.clippingLevel = 1;
+            if (mx > tx + 60 && mx < tx + 115) this.cheats.clippingLevel = 2;
+            if (mx > tx + 120 && mx < tx + 175) this.cheats.clippingLevel = 3;
+            if (mx > tx + 180 && mx < tx + 250) this.cheats.clippingLevel = 4;
+            ty += 40;
+          }
+          // Volume controls
+          ty += 30;
+          if (my > ty && my < ty + 25) {
+            if (mx > tx + 140 && mx < tx + 165) this.audio.musicGain.gain.value = Math.min(1, this.audio.musicGain.gain.value + 0.1);
+            if (mx > tx + 170 && mx < tx + 195) this.audio.musicGain.gain.value = Math.max(0, this.audio.musicGain.gain.value - 0.1);
+          }
+          ty += 35;
+          if (my > ty && my < ty + 25) {
+            if (mx > tx + 140 && mx < tx + 165) this.audio.sfxGain.gain.value = Math.min(1, this.audio.sfxGain.gain.value + 0.1);
+            if (mx > tx + 170 && mx < tx + 195) this.audio.sfxGain.gain.value = Math.max(0, this.audio.sfxGain.gain.value - 0.1);
+          }
+          return;
+        }
+
+        // Check game start buttons (only when not clicking dev panel)
         if (mx > W/2 - 150 && mx < W/2 + 150 && my > 400 && my < 450) {
           this.audio.unlock();
           this.startCampaign();
@@ -1596,11 +1697,27 @@ class Game {
     // Screen shake
     if (this.screenShake > 0) this.screenShake -= dt;
 
+    // Apply cheats
+    if (this.cheats.infiniteHP && this.player.alive) this.player.hp = this.player.maxHp;
+    if (this.cheats.infinitePower) this.player.curseCooldown = 0;
+
+    // Clipping mode: freeze all, allow placing player
+    if (this.cheats.clipping) {
+      if (this.input.mouse.leftClick) {
+        this.player.x = this.input.mouse.x;
+        this.player.y = this.input.mouse.y;
+        this.player.x = clamp(this.player.x, PLAY_AREA.left, PLAY_AREA.right);
+        this.player.y = clamp(this.player.y, PLAY_AREA.top, PLAY_AREA.bottom);
+      }
+      return;
+    }
+
     // Update player
     this.player.update(dt, this.input, this);
 
     // Player dead
     if (!this.player.alive) {
+      this.player._deathFade += dt * 0.3;
       this.gameOverTimer += dt;
       if (this.gameOverTimer > 2) {
         this.state = 'gameover';
@@ -1856,8 +1973,8 @@ class Game {
 
     // Collect and sort drawable entities by Y
     const drawables = [];
-    if (this.player && this.player.alive) drawables.push({ y: this.player.y, type: 'player' });
-    for (const e of this.enemies) if (e.alive) drawables.push({ y: e.y, type: 'enemy', ref: e });
+    if (this.player) drawables.push({ y: this.player.y, type: 'player' });
+    for (const e of this.enemies) if (e.alive || e.deathTimer > 0) drawables.push({ y: e.y, type: 'enemy', ref: e });
     for (const p of this.props) if (p.alive) drawables.push({ y: p.y + 20, type: 'prop', ref: p });
     for (const pk of this.pickups) drawables.push({ y: pk.y, type: 'pickup', ref: pk });
     drawables.sort((a, b) => a.y - b.y);
@@ -2065,11 +2182,147 @@ class Game {
     ctx.textAlign = 'center';
     const controls = [
       'WASD - Move  |  SPACE - Dash  |  LEFT CLICK - Attack  |  RIGHT CLICK - Special',
-      'Q - Dance Curse  |  1/2/3 or TAB/SCROLL - Switch Weapon',
+      'Q - Death-Dance Powerup  |  1/2 or SCROLL - Switch Weapon',
     ];
     ctx.fillText(controls[0], W/2, 570);
     ctx.fillText(controls[1], W/2, 590);
     ctx.fillText('Defeat enemies, smash objectives, conquer all 3 acts!', W/2, 620);
+
+    // Dev console panel
+    if (this.devTabOpen) {
+      this._drawDevPanel(ctx);
+    }
+
+    // TAB hint
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#555';
+    ctx.font = '11px Arial';
+    ctx.fillText('[TAB]', W - 10, H - 10);
+    ctx.textAlign = 'left';
+  }
+
+  _drawDevPanel(ctx) {
+    const px = W - 280, py = 30, pw = 270, ph = this.devUnlocked ? 400 : 160;
+    ctx.fillStyle = 'rgba(10,5,20,0.92)';
+    ctx.strokeStyle = '#f0d060';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(px, py, pw, ph, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#f0d060';
+    ctx.font = 'bold 16px Arial';
+    ctx.fillText('DEV CONSOLE', px + 15, py + 28);
+
+    if (!this.devUnlocked) {
+      ctx.fillStyle = '#888';
+      ctx.font = '13px Arial';
+      ctx.fillText('Enter access code:', px + 15, py + 60);
+      ctx.fillStyle = '#ff00ff';
+      ctx.font = 'bold 15px monospace';
+      const display = this.devCodeBuffer.map(k => k === '`' ? '`' : k === '~' ? '~' : k).join('');
+      ctx.fillText(display + '_', px + 15, py + 85);
+      ctx.fillStyle = '#555';
+      ctx.font = '11px Arial';
+      ctx.fillText('Hint:  / ` ~ ` \\', px + 15, py + 115);
+      ctx.fillText('Type the sequence to unlock', px + 15, py + 135);
+    } else {
+      const tx = px + 15;
+      let ty = py + 55;
+
+      // Cheat toggles
+      const toggles = [
+        { key: 'infiniteHP', label: 'Infinite Health' },
+        { key: 'infinitePower', label: 'Infinite Powerup' },
+        { key: 'clipping', label: 'Clipping (Level Select)' }
+      ];
+
+      for (const t of toggles) {
+        const on = this.cheats[t.key];
+        ctx.fillStyle = on ? '#0f0' : '#600';
+        ctx.beginPath();
+        ctx.roundRect(tx, ty, 20, 20, 4);
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        if (on) {
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 14px Arial';
+          ctx.fillText('✓', tx + 4, ty + 16);
+        }
+        ctx.fillStyle = '#ddd';
+        ctx.font = '13px Arial';
+        ctx.fillText(t.label, tx + 28, ty + 15);
+        ty += 38;
+      }
+
+      // Clipping level select
+      if (this.cheats.clipping) {
+        const levels = ['Lv1', 'Lv2', 'Lv3', 'Arena'];
+        ctx.fillStyle = '#aaa';
+        ctx.font = '12px Arial';
+        ctx.fillText('Select Level:', tx, ty - 5);
+        for (let i = 0; i < 4; i++) {
+          const lx = tx + i * 60;
+          const lv = i + 1;
+          const sel = this.cheats.clippingLevel === lv;
+          ctx.fillStyle = sel ? 'rgba(240,208,96,0.4)' : 'rgba(255,255,255,0.1)';
+          ctx.strokeStyle = sel ? '#f0d060' : '#666';
+          ctx.lineWidth = sel ? 2 : 1;
+          ctx.beginPath();
+          ctx.roundRect(lx, ty, 50, 28, 4);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = sel ? '#f0d060' : '#ccc';
+          ctx.font = 'bold 12px Arial';
+          ctx.textAlign = 'center';
+          ctx.fillText(levels[i], lx + 25, ty + 19);
+          ctx.textAlign = 'left';
+        }
+        ty += 40;
+      }
+
+      // Volume controls
+      ty += 10;
+      ctx.fillStyle = '#f0d060';
+      ctx.font = 'bold 13px Arial';
+      ctx.fillText('VOLUMES', tx, ty);
+      ty += 20;
+
+      const musicVol = Math.round(this.audio.musicGain.gain.value * 100);
+      const sfxVol = Math.round(this.audio.sfxGain.gain.value * 100);
+
+      ctx.fillStyle = '#ccc';
+      ctx.font = '13px Arial';
+      ctx.fillText(`Music: ${musicVol}%`, tx, ty + 13);
+      // + and - buttons
+      this._drawSmallBtn(ctx, tx + 140, ty, '+');
+      this._drawSmallBtn(ctx, tx + 170, ty, '-');
+      ty += 35;
+
+      ctx.fillText(`SFX: ${sfxVol}%`, tx, ty + 13);
+      this._drawSmallBtn(ctx, tx + 140, ty, '+');
+      this._drawSmallBtn(ctx, tx + 170, ty, '-');
+    }
+    ctx.textAlign = 'left';
+  }
+
+  _drawSmallBtn(ctx, x, y, text) {
+    ctx.fillStyle = 'rgba(255,255,255,0.15)';
+    ctx.strokeStyle = '#888';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(x, y, 25, 25, 4);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 16px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, x + 12.5, y + 18);
+    ctx.textAlign = 'left';
   }
 
   _drawButton(ctx, x, y, w, h, text, hover) {
@@ -2112,7 +2365,7 @@ class Game {
     ctx.font = 'bold 14px Arial';
     ctx.fillText(`Weapon: ${WEAPON_NAMES[p.weapon]}`, 22, 67);
     // Weapon icons
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
       const unlocked = p.weaponsUnlocked[i];
       ctx.fillStyle = unlocked ? (i === p.weapon ? '#f0d060' : '#888') : '#333';
       ctx.fillRect(225 + i * 35, 48, 30, 28);

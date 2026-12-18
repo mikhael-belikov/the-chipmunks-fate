@@ -134,6 +134,18 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
 .dmg-num{position:absolute;font-size:28px;font-weight:900;color:var(--magenta);text-shadow:0 2px 4px #000;pointer-events:none;z-index:200;animation:dmgFloat 1s ease forwards}
 @keyframes dmgFloat{0%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-60px) scale(.8)}}
 
+/* Sketch gallery */
+.sketch-gallery{display:flex;gap:8px;align-items:stretch;overflow:hidden}
+.sketch-card{flex:1;background:var(--card);border:1px solid var(--wood2);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.sketch-card img{width:100%;object-fit:contain;flex:1;min-height:0;background:#f8f4ee;padding:4px}
+.sketch-card .label{font-size:10px;color:var(--dim);text-align:center;padding:4px 6px;background:rgba(0,0,0,.3)}
+.sketch-vs{display:flex;gap:12px;align-items:center}
+.sketch-vs .arrow{font-size:24px;color:var(--gold);font-weight:900;flex-shrink:0}
+.sketch-vs .side{flex:1;border-radius:8px;overflow:hidden;border:1px solid var(--wood2)}
+.sketch-vs .side img{width:100%;display:block;object-fit:contain;max-height:140px}
+.sketch-vs .side.sketch-bg img{background:#f8f4ee;padding:4px}
+.sketch-vs .side .label{font-size:10px;color:var(--dim);text-align:center;padding:3px 6px;background:var(--card)}
+
 /* Print */
 @media print{
   #app{width:100%!important;height:auto!important;overflow:visible!important}
@@ -483,7 +495,45 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
   </div>
 </section>
 
-<!-- Slide 16: Section 04 Divider -->
+<!-- Slide 16: Art Pipeline — Sketch to Final -->
+<section class="slide" data-section="03 3Cs">
+  <h2>Art Pipeline: Rough Sketch → Final Sprite</h2>
+  <p class="sub" style="margin-bottom:8px">Every asset starts as a pen sketch, then gets painted and sticker-bordered in Photoshop</p>
+  <div style="display:flex;gap:12px;flex:1;min-height:0">
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="card" style="flex:1">
+        <h3>Character Turnaround Sketch</h3>
+        <img src="sketch-manny-turnaround.png" style="width:100%;max-height:130px;object-fit:contain;background:#f8f4ee;border-radius:6px;padding:4px">
+        <p class="sub" style="margin-top:4px">5-view construction sheet: side, 3/4, front with guides, silhouette, armature</p>
+      </div>
+      <div class="card" style="flex:1">
+        <h3>Weapon Concepts</h3>
+        <div class="sketch-gallery" style="height:120px">
+          <div class="sketch-card"><img src="sketch-party-monger-a.webp"><div class="label">Party-Monger (rough)</div></div>
+          <div class="sketch-card"><img src="sketch-party-monger-b.webp"><div class="label">Party-Monger (clean)</div></div>
+          <div class="sketch-card"><img src="sketch-glow-saber-shoot.webp"><div class="label">Glow-Saber-Shoot</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="card" style="flex:1">
+        <h3>Sketch → Final Comparison</h3>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+          <div style="flex:1;text-align:center"><img src="sketch-party-monger-b.webp" style="max-height:100px;background:#f8f4ee;border-radius:6px;padding:4px"><div style="font-size:9px;color:var(--dim);margin-top:2px">Rough Sketch</div></div>
+          <div style="font-size:28px;color:var(--gold);font-weight:900">→</div>
+          <div style="flex:1;text-align:center" id="sketchFinalWeapon"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+          <div style="flex:1;text-align:center"><img src="sketch-glow-saber-shoot.webp" style="max-height:100px;background:#f8f4ee;border-radius:6px;padding:4px"><div style="font-size:9px;color:var(--dim);margin-top:2px">Rough Sketch</div></div>
+          <div style="font-size:28px;color:var(--gold);font-weight:900">→</div>
+          <div style="flex:1;text-align:center" id="sketchFinalGS"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 17: Section 04 Divider -->
 <section class="slide divider" data-section="04 RESEARCH" data-bg="bgArena">
   <div class="section-num">04</div>
   <h1>RESEARCH &amp;<br>REFERENCES</h1>
@@ -557,7 +607,47 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
   </div>
 </section>
 
-<!-- Slide 22: Prototype Mechanics Evidence -->
+<!-- Slide 23: Environment & Prop Concept Sketches -->
+<section class="slide" data-section="05 PROTO">
+  <h2>Environment &amp; Prop Concept Art</h2>
+  <p class="sub" style="margin-bottom:6px">Hand-drawn environment and prop designs before final Photoshop rendering</p>
+  <div style="display:flex;gap:12px;flex:1;min-height:0">
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="card" style="flex:1">
+        <h3>Arena Environment Sketches</h3>
+        <div class="sketch-gallery" style="height:150px">
+          <div class="sketch-card"><img src="sketch-arena-overview.webp"><div class="label">Arena Overview</div></div>
+          <div class="sketch-card"><img src="sketch-arena-floor-a.webp"><div class="label">Floor Detail A</div></div>
+          <div class="sketch-card"><img src="sketch-arena-floor-b.webp"><div class="label">Floor Detail B</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Sketch → Final Environment</h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="flex:1;text-align:center"><img src="sketch-arena-overview.webp" style="max-height:90px;width:100%;object-fit:contain;background:#f8f4ee;border-radius:6px;padding:4px"><div style="font-size:9px;color:var(--dim)">Rough Sketch</div></div>
+          <div style="font-size:28px;color:var(--gold);font-weight:900">→</div>
+          <div style="flex:1;text-align:center" id="sketchFinalArena"></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="card" style="flex:1">
+        <h3>Bass System Prop Sketch</h3>
+        <div style="display:flex;gap:8px;align-items:center;height:100%">
+          <div style="flex:1;text-align:center"><img src="sketch-bass-system.webp" style="max-height:160px;background:#f8f4ee;border-radius:6px;padding:4px"><div style="font-size:9px;color:var(--dim)">Rough Sketch</div></div>
+          <div style="font-size:28px;color:var(--gold);font-weight:900">→</div>
+          <div style="flex:1;text-align:center" id="sketchFinalBass"></div>
+        </div>
+      </div>
+      <div class="card cream">
+        <h3>Design Pipeline</h3>
+        <p>Every game asset follows the same path: <strong style="color:var(--magenta)">rough pen sketch</strong> → clean linework → <strong style="color:var(--cyan)">Photoshop painting</strong> → cream sticker border → <strong style="color:var(--gold)">chroma-key export</strong> for the Canvas engine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 24: Prototype Mechanics Evidence -->
 <section class="slide" data-section="05 PROTO" data-bg="bg2">
   <h2>Prototype Evidence: Mechanics</h2>
   <div style="display:flex;gap:12px;flex:1">
@@ -881,6 +971,28 @@ function populateShowcases() {
     ['Danny Head', 'Danny Hand', 'Fire Breath']
   );
 
+  // Sketch-to-final comparisons
+  const sketchFinals = [
+    ['sketchFinalWeapon', 'weaponW1', 'Final Party-Monger'],
+    ['sketchFinalGS', 'weaponW3', 'Final Glow-Saber-Shoot'],
+    ['sketchFinalArena', 'bgArena', 'Final Arena'],
+    ['sketchFinalBass', 'bassSystem', 'Final Bass System']
+  ];
+  sketchFinals.forEach(([id, key, label]) => {
+    const el = document.getElementById(id);
+    if (el && assets[key]) {
+      const c = assets[key];
+      const img = document.createElement('img');
+      img.src = (c instanceof HTMLCanvasElement) ? c.toDataURL() : c.src;
+      img.style.cssText = key === 'bgArena' ? 'max-height:90px;width:100%;object-fit:contain;border-radius:6px' : 'max-height:100px;border-radius:6px';
+      el.appendChild(img);
+      const lbl = document.createElement('div');
+      lbl.style.cssText = 'font-size:9px;color:var(--gold);margin-top:2px';
+      lbl.textContent = label;
+      el.appendChild(lbl);
+    }
+  });
+
   // Boss sprite
   const bossEl = document.getElementById('bossSprite');
   if (bossEl && assets.dannyHead) {
@@ -918,9 +1030,9 @@ function startAmbientParticles() {
 // === NAVIGATION ===
 const slides = document.querySelectorAll('.slide');
 const total = slides.length;
-const sections = ['COVER','GUIDE','GUIDE','01 MDA','01 MDA','01 MDA','01 MDA','02 CONCEPT','02 CONCEPT','02 CONCEPT','02 CONCEPT','03 3Cs','03 3Cs','03 3Cs','03 3Cs','04 RESEARCH','04 RESEARCH','04 RESEARCH','04 RESEARCH','05 PROTO','05 PROTO','05 PROTO','05 PROTO','05 PROTO','05 PROTO','06 JURY'];
-const sectionStarts = [0,3,7,11,15,19,25];
-const sectionBGM = { 0:'bgm1', 3:'bgm1', 7:'bgm2', 11:'bgm2', 15:'bgm3', 19:'bgm3', 25:'bgmArena' };
+const sections = ['COVER','GUIDE','GUIDE','01 MDA','01 MDA','01 MDA','01 MDA','02 CONCEPT','02 CONCEPT','02 CONCEPT','02 CONCEPT','03 3Cs','03 3Cs','03 3Cs','03 3Cs','03 3Cs','04 RESEARCH','04 RESEARCH','04 RESEARCH','04 RESEARCH','05 PROTO','05 PROTO','05 PROTO','05 PROTO','05 PROTO','05 PROTO','05 PROTO','06 JURY'];
+const sectionStarts = [0,3,7,11,16,21,27];
+const sectionBGM = { 0:'bgm1', 3:'bgm1', 7:'bgm2', 11:'bgm2', 16:'bgm3', 21:'bgm3', 27:'bgmArena' };
 
 function goTo(n) {
   if (n < 0 || n >= total) return;
@@ -978,7 +1090,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-function isArenaActive() { return cur === 13 || cur === 21; }
+function isArenaActive() { return cur === 13 || cur === 23; }
 
 // === AUDIO ===
 function ensureAudio() {
@@ -1339,7 +1451,7 @@ function arenaLoop(ts) {
   const dt = Math.min((ts-lastArenaTime)/1000, 0.05);
   lastArenaTime = ts;
   if (isArenaActive() && arenaActive) {
-    const id = cur===13 ? 'arena1' : 'arena2';
+    const id = cur===13 ? 'arena1' : (cur===23 ? 'arena2' : 'arena1');
     const c = document.getElementById(id);
     if (c) tickArena(dt, c.getContext('2d'), c.width, c.height);
   }
@@ -1347,7 +1459,7 @@ function arenaLoop(ts) {
 }
 
 function initSlideInteractives() {
-  if (cur===13 || cur===21) {
+  if (cur===13 || cur===23) {
     initArena();
     const c = document.getElementById(cur===13?'arena1':'arena2');
     if (c) c.onclick = () => arenaAttack();

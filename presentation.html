@@ -134,6 +134,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
 .dmg-num{position:absolute;font-size:28px;font-weight:900;color:var(--magenta);text-shadow:0 2px 4px #000;pointer-events:none;z-index:200;animation:dmgFloat 1s ease forwards}
 @keyframes dmgFloat{0%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-60px) scale(.8)}}
 
+/* Lightbox */
+#lightbox-overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:30px}
+#lightbox-overlay.active{display:flex}
+#lightbox-overlay img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px;box-shadow:0 0 40px rgba(0,0,0,.5)}
+#lightbox-overlay .lb-title{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:var(--dim);font-size:13px;background:rgba(0,0,0,.7);padding:4px 14px;border-radius:12px}
+#lightbox-overlay .lb-close{position:absolute;top:16px;right:20px;color:#fff;font-size:28px;cursor:pointer;opacity:.6;transition:opacity .2s}
+#lightbox-overlay .lb-close:hover{opacity:1}
+
 /* Sketch gallery */
 .sketch-gallery{display:flex;gap:8px;align-items:stretch;overflow:hidden}
 .sketch-card{flex:1;background:var(--card);border:1px solid var(--wood2);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
@@ -568,11 +576,27 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
 <!-- Slide 18: Competitive Analysis -->
 <section class="slide" data-section="04 RESEARCH">
   <h2>Competitive &amp; Reference Game Analysis</h2>
-  <div class="card-grid cols-3" style="flex:1">
-    <div class="card"><h3><span class="tag tag-magenta">Cult of the Lamb</span></h3><p><strong>Borrowed:</strong> 45° diorama camera, storybook world, dark-cute contrast.</p><p class="sub">Differentiated: TCF uses hand-drawn PS art vs. CotL's rigged vector animation.</p></div>
-    <div class="card"><h3><span class="tag tag-cyan">Hades</span></h3><p><strong>Borrowed:</strong> Weapon-switching mid-combat, dash i-frames, procedural enemy spawning, replay loop.</p><p class="sub">Differentiated: TCF is 3-Act linear first, endless second; Hades is roguelike-first.</p></div>
-    <div class="card"><h3><span class="tag tag-gold">Shank &amp; Kill-Bunny</span></h3><p><strong>Borrowed:</strong> Bold ink outlines, exaggerated action poses, violent cartoon humor.</p><p class="sub">Differentiated: 2.5D oblique vs. Shank's pure side-scroller; original chipmunk IP.</p></div>
-    <div class="card cream" style="grid-column:span 3"><h3>Differentiation Summary</h3><p>TCF stands apart through its <strong>hand-drawn Photoshop art pipeline</strong> (every sprite painted by Aditya Sharma), <strong>cream sticker border identity</strong>, <strong>paper-cutout diorama camera</strong>, and <strong>dark rockabilly chipmunk IP</strong> — no other brawler occupies this exact aesthetic niche.</p></div>
+  <div style="display:flex;gap:12px;flex:1;min-height:0">
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="card" style="flex:1"><h3><span class="tag tag-magenta">Cult of the Lamb</span></h3><p><strong>Borrowed:</strong> 45° diorama camera, storybook world, dark-cute contrast.</p><p class="sub">Differentiated: TCF uses hand-drawn PS art vs. CotL's rigged vector animation.</p></div>
+      <div class="card" style="flex:1"><h3><span class="tag tag-cyan">Hades</span></h3><p><strong>Borrowed:</strong> Weapon-switching mid-combat, dash i-frames, procedural enemy spawning, replay loop.</p><p class="sub">Differentiated: TCF is 3-Act linear first, endless second; Hades is roguelike-first.</p></div>
+      <div class="card" style="flex:1"><h3><span class="tag tag-gold">Bunnykill &amp; Shank</span></h3><p><strong>Borrowed:</strong> Bold ink outlines, exaggerated action poses, violent cartoon humor.</p><p class="sub">Differentiated: 2.5D oblique vs. Shank's pure side-scroller; original chipmunk IP.</p></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+      <div class="card" style="flex:1;padding:6px">
+        <h3 style="margin-bottom:4px">Reference Screenshots</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:1;min-height:0">
+          <img class="zoomable" src="ref-cult-of-lamb.webp" style="width:100%;height:100%;object-fit:cover;border-radius:6px;cursor:pointer" title="Cult of the Lamb">
+          <img class="zoomable" src="ref-hades.webp" style="width:100%;height:100%;object-fit:cover;border-radius:6px;cursor:pointer" title="Hades">
+          <img class="zoomable" src="ref-bunnykill-1.png" style="width:100%;height:100%;object-fit:cover;border-radius:6px;cursor:pointer" title="Bunnykill">
+          <img class="zoomable" src="ref-bunnykill-2.png" style="width:100%;height:100%;object-fit:cover;border-radius:6px;cursor:pointer" title="Bunnykill">
+        </div>
+      </div>
+      <div class="card" style="padding:6px">
+        <img class="zoomable" src="ref-ue5-topdown.png" style="width:100%;max-height:80px;object-fit:cover;border-radius:6px;cursor:pointer" title="UE5 Top-Down Shooter Reference">
+        <div style="font-size:9px;color:var(--dim);text-align:center;margin-top:2px">UE5 Top-Down Shooter — Camera &amp; combat pacing reference</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -737,6 +761,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
   </div>
 </section>
 
+<!-- Lightbox Overlay -->
+<div id="lightbox-overlay" onclick="closeLightbox()">
+  <span class="lb-close">&times;</span>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-title" id="lb-title"></div>
+</div>
+
 <!-- Timeline -->
 <div id="timeline">
   <button class="nav-btn" onclick="prevSlide()">◀</button>
@@ -880,6 +911,9 @@ async function loadAllAssets() {
 
   // Start ambient particles
   startAmbientParticles();
+
+  // Make all images in slides zoomable
+  initLightbox();
 }
 
 function populateShowcases() {
@@ -1504,6 +1538,40 @@ function hitBoss() {
     playGameSfx('dannyRoar');
     for (let i=0;i<5;i++) setTimeout(() => spawnParticles(document.getElementById('bossVictory'),30,['#FFB800','#FF2A85','#00F0FF','#44ff44','#fff']), i*300);
   }
+}
+
+// === LIGHTBOX ===
+function initLightbox() {
+  document.querySelectorAll('.slide img:not(.arena-canvas)').forEach(img => {
+    if (img.closest('#camSim1') || img.closest('#camSim2') || img.closest('#camStage1') || img.closest('#camStage2')) return;
+    img.style.cursor = 'pointer';
+    img.classList.add('zoomable');
+    img.addEventListener('click', e => {
+      e.stopPropagation();
+      openLightbox(img.src, img.title || img.alt || '');
+    });
+  });
+  document.querySelectorAll('.sprite-showcase img, .env-preview img').forEach(img => {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', e => {
+      e.stopPropagation();
+      openLightbox(img.src, img.title || img.alt || '');
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+}
+function openLightbox(src, title) {
+  const overlay = document.getElementById('lightbox-overlay');
+  document.getElementById('lb-img').src = src;
+  const t = document.getElementById('lb-title');
+  t.textContent = title;
+  t.style.display = title ? 'block' : 'none';
+  overlay.classList.add('active');
+}
+function closeLightbox() {
+  document.getElementById('lightbox-overlay').classList.remove('active');
 }
 
 // === INIT ===

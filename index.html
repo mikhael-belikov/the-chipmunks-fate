@@ -1473,6 +1473,7 @@ class Game {
   startCampaign() {
     if (this.cheats.clipping) {
       this.loadLevel(this.cheats.clippingLevel);
+      this.cheats.clipping = false;
       return;
     }
     this.level = 1;

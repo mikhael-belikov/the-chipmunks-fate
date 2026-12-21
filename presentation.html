@@ -289,6 +289,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
 
   <!-- Page 6: Environment — Level 1 Act 1 -->
   <div class="mb-page" id="mbPage5">
+    <div class="mb-hero" id="mbHeroEnv1"></div>
     <div class="mb-grid" style="flex:1">
       <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-cloud-city.png"><div class="mb-label">Cloud City — Floating Utopia Vibes</div></div>
       <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-treehouse-spiral.png"><div class="mb-label">Treehouse — Spiral Staircase</div></div>
@@ -301,6 +302,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
 
   <!-- Page 7: Environment — Level 2 Act 2 -->
   <div class="mb-page" id="mbPage6">
+    <div class="mb-hero" id="mbHeroEnv2"></div>
     <div class="mb-grid" style="flex:1">
       <div class="mb-item" style="width:calc(50% - 4px);height:250px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-nightclub-crowd.png"><div class="mb-label">Nightclub — Packed Dance Floor</div></div>
       <div class="mb-item" style="width:calc(50% - 4px);height:250px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-nightclub-blue.png"><div class="mb-label">Nightclub — Blue Stage Lighting</div></div>
@@ -311,6 +313,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
 
   <!-- Page 8: Environment — Level 3 Act 3 -->
   <div class="mb-page" id="mbPage7">
+    <div class="mb-hero" id="mbHeroEnv3"></div>
     <div class="mb-grid" style="flex:1">
       <div class="mb-item" style="width:calc(33% - 6px);height:160px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-hollywood-sign.png"><div class="mb-label">Hollywood Sign — Landmark Reference</div></div>
       <div class="mb-item" style="width:calc(33% - 6px);height:160px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-hollywood-wide.webp"><div class="mb-label">Hollywood Sign — Wide Hillside View</div></div>
@@ -324,6 +327,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
 
   <!-- Page 9: Environment — Arena Map -->
   <div class="mb-page" id="mbPage8">
+    <div class="mb-hero" id="mbHeroEnvArena"></div>
     <div class="mb-grid" style="flex:1">
       <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-walnuts.webp"><div class="mb-label">Walnuts — Planet WALNAUTR Surface</div></div>
       <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-purple-banner.png"><div class="mb-label">Royal Banner — Arena Decoration</div></div>
@@ -1818,6 +1822,27 @@ function populateMoodHeroes() {
     lbl.style.textAlign = 'center';
     npcEl.appendChild(lbl);
   }
+  // Environment heroes: bg1, bg2, bg3, bgArena
+  const envMap = [
+    { id: 'mbHeroEnv1', key: 'bg1', label: 'Level 1 — Act 1 Environment' },
+    { id: 'mbHeroEnv2', key: 'bg2', label: 'Level 2 — Act 2 Environment' },
+    { id: 'mbHeroEnv3', key: 'bg3', label: 'Level 3 — Act 3 Environment' },
+    { id: 'mbHeroEnvArena', key: 'bgArena', label: 'Arena Map Environment' },
+  ];
+  envMap.forEach(({ id, key, label }) => {
+    const el = document.getElementById(id);
+    if (!el || el.children.length || !assets[key]) return;
+    const c = assets[key];
+    const img = document.createElement('img');
+    img.src = (c instanceof HTMLCanvasElement) ? c.toDataURL() : c.src;
+    img.style.cursor = 'pointer';
+    img.onclick = e => { e.stopPropagation(); openLightbox(img.src, label); };
+    el.appendChild(img);
+    const lbl = document.createElement('div');
+    lbl.className = 'mb-label';
+    lbl.textContent = label;
+    el.appendChild(lbl);
+  });
 }
 
 // === LIGHTBOX ===

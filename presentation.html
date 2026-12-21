@@ -216,13 +216,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
     <div class="mb-nav">
       <button class="active" onclick="showMoodPage(0)">Art Style</button>
       <button onclick="showMoodPage(1)">Character Design</button>
+      <button onclick="showMoodPage(2)">Party Monger</button>
+      <button onclick="showMoodPage(3)">Glow-Saber-Shoot</button>
+      <button onclick="showMoodPage(4)">Props</button>
     </div>
     <button class="mb-close" onclick="toggleMoodboard()">&times; Close</button>
   </div>
 
   <!-- Page 1: Art Style Moodboard -->
   <div class="mb-page active" id="mbPage0">
-    <div class="mb-hero" id="mbHeroDanny"></div>
+    <div class="mb-hero" id="mbHeroManny"></div>
     <div class="mb-grid" style="flex:1">
       <div class="mb-item" style="width:calc(33% - 6px);height:180px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="ref-cult-of-lamb.webp"><div class="mb-label">Cult of the Lamb — Diorama & Dark-Cute</div></div>
       <div class="mb-item" style="width:calc(33% - 6px);height:180px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="ref-hades.webp"><div class="mb-label">Hades — Combat & Weapon Switching</div></div>
@@ -234,7 +237,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
 
   <!-- Page 2: Character Design Moodboard -->
   <div class="mb-page" id="mbPage1">
-    <div class="mb-hero" id="mbHeroDanny2"></div>
+    <div class="mb-hero" id="mbHeroManny2"></div>
     <div class="mb-grid" style="flex:1">
       <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-elvis-1.png"><div class="mb-label">Elvis — Rockabilly Stage Pose</div></div>
       <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-elvis-2.png"><div class="mb-label">Elvis — Rhinestone Jumpsuit</div></div>
@@ -245,6 +248,36 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
       <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-chipmunk-eat.webp"><div class="mb-label">Real Chipmunk — Cheek Stuffing</div></div>
       <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-chipmunk-tree.webp"><div class="mb-label">Real Chipmunk — Climbing Pose</div></div>
       <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-chipmunk-log.webp"><div class="mb-label">Real Chipmunk — Natural Habitat</div></div>
+    </div>
+  </div>
+
+  <!-- Page 3: Party Monger Weapon Moodboard -->
+  <div class="mb-page" id="mbPage2">
+    <div class="mb-hero" id="mbHeroW1"></div>
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(50% - 4px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-wolverine.png"><div class="mb-label">Wolverine — Claw Melee Combat</div></div>
+      <div class="mb-item" style="width:calc(50% - 4px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-gloves.webp"><div class="mb-label">Fingerless Gloves — Grip Reference</div></div>
+    </div>
+  </div>
+
+  <!-- Page 4: Glow-Saber-Shoot Weapon Moodboard -->
+  <div class="mb-page" id="mbPage3">
+    <div class="mb-hero" id="mbHeroW3"></div>
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-bunnykill-char.png"><div class="mb-label">Bunnykill — Gun-Sword Hybrid</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-glowsticks.webp"><div class="mb-label">Glow Sticks — Neon Light Reference</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-robot-guns.png"><div class="mb-label">Mech Trooper — Dual Weapon Pose</div></div>
+    </div>
+  </div>
+
+  <!-- Page 5: Props Moodboard -->
+  <div class="mb-page" id="mbPage4">
+    <div class="mb-hero" id="mbHeroProps"></div>
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(50% - 4px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-disco-ball.webp"><div class="mb-label">Disco Ball — Party Prop Reference</div></div>
+      <div class="mb-item" style="width:calc(50% - 4px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-walnut.png"><div class="mb-label">Walnut — Planet WALNAUTR Reference</div></div>
+      <div class="mb-item" style="width:calc(50% - 4px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-speaker-rgb.webp"><div class="mb-label">RGB Tower Speaker — Bass System</div></div>
+      <div class="mb-item" style="width:calc(50% - 4px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-speaker-wood.png"><div class="mb-label">Wooden Tower Speaker — Bass System</div></div>
     </div>
   </div>
 </div>
@@ -1616,22 +1649,47 @@ function showMoodPage(idx) {
   document.querySelectorAll('.mb-nav button').forEach((b, i) => b.classList.toggle('active', i === idx));
 }
 function populateMoodHeroes() {
-  const dannyKey = assets.dannyHead ? 'dannyHead' : null;
-  if (!dannyKey) return;
-  ['mbHeroDanny', 'mbHeroDanny2'].forEach(id => {
-    const el = document.getElementById(id);
-    if (!el || el.children.length) return;
-    const c = assets[dannyKey];
-    const img = document.createElement('img');
-    img.src = (c instanceof HTMLCanvasElement) ? c.toDataURL() : c.src;
-    img.style.cursor = 'pointer';
-    img.onclick = e => { e.stopPropagation(); openLightbox(img.src, 'Danny Devil — Idle Pose'); };
-    el.appendChild(img);
+  const heroMap = [
+    { ids: ['mbHeroManny', 'mbHeroManny2'], key: 'mannyIdle', label: 'Manny — Idle Pose' },
+    { ids: ['mbHeroW1'], key: 'weaponW1', label: 'The Party-Monger' },
+    { ids: ['mbHeroW3'], key: 'weaponW3', label: 'Glow-Saber-Shoot' },
+  ];
+  heroMap.forEach(({ ids, key, label }) => {
+    if (!assets[key]) return;
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el || el.children.length) return;
+      const c = assets[key];
+      const img = document.createElement('img');
+      img.src = (c instanceof HTMLCanvasElement) ? c.toDataURL() : c.src;
+      img.style.cursor = 'pointer';
+      img.onclick = e => { e.stopPropagation(); openLightbox(img.src, label); };
+      el.appendChild(img);
+      const lbl = document.createElement('div');
+      lbl.className = 'mb-label';
+      lbl.textContent = label;
+      el.appendChild(lbl);
+    });
+  });
+  // Props hero: disco ball + bass system side by side
+  const propsEl = document.getElementById('mbHeroProps');
+  if (propsEl && !propsEl.children.length) {
+    ['discoBall', 'bassSystem'].forEach(key => {
+      if (!assets[key]) return;
+      const c = assets[key];
+      const img = document.createElement('img');
+      img.src = (c instanceof HTMLCanvasElement) ? c.toDataURL() : c.src;
+      img.style.maxHeight = '120px';
+      img.style.cursor = 'pointer';
+      const lbl = key === 'discoBall' ? 'Disco Ball' : 'Bass System';
+      img.onclick = e => { e.stopPropagation(); openLightbox(img.src, lbl); };
+      propsEl.appendChild(img);
+    });
     const lbl = document.createElement('div');
     lbl.className = 'mb-label';
-    lbl.textContent = 'Danny Devil — Idle Pose';
-    el.appendChild(lbl);
-  });
+    lbl.textContent = 'In-Game Props';
+    propsEl.appendChild(lbl);
+  }
 }
 
 // === LIGHTBOX ===

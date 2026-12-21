@@ -139,8 +139,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
 #moodboard-overlay.active{display:flex}
 #moodboard-overlay .mb-header{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--wood2);background:rgba(30,26,36,.9)}
 #moodboard-overlay .mb-header h2{font-size:16px;color:var(--gold);flex:1}
-#moodboard-overlay .mb-nav{display:flex;gap:6px}
-#moodboard-overlay .mb-nav button{background:var(--card);border:1px solid var(--wood2);color:var(--text);padding:4px 12px;border-radius:6px;cursor:pointer;font-size:11px}
+#moodboard-overlay .mb-nav{display:flex;gap:4px;flex-wrap:wrap}
+#moodboard-overlay .mb-nav button{background:var(--card);border:1px solid var(--wood2);color:var(--text);padding:4px 8px;border-radius:6px;cursor:pointer;font-size:10px}
 #moodboard-overlay .mb-nav button.active{background:var(--magenta);border-color:var(--magenta);color:#fff;font-weight:700}
 #moodboard-overlay .mb-nav button:hover{border-color:var(--gold)}
 #moodboard-overlay .mb-close{background:none;border:1px solid var(--wood2);color:var(--text);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:14px}
@@ -219,6 +219,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
       <button onclick="showMoodPage(2)">Party Monger</button>
       <button onclick="showMoodPage(3)">Glow-Saber-Shoot</button>
       <button onclick="showMoodPage(4)">Props</button>
+      <button onclick="showMoodPage(5)">Env — Act 1</button>
+      <button onclick="showMoodPage(6)">Env — Act 2</button>
+      <button onclick="showMoodPage(7)">Env — Act 3</button>
+      <button onclick="showMoodPage(8)">Env — Arena</button>
     </div>
     <button class="mb-close" onclick="toggleMoodboard()">&times; Close</button>
   </div>
@@ -278,6 +282,50 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
       <div class="mb-item" style="width:calc(50% - 4px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-walnut.png"><div class="mb-label">Walnut — Planet WALNAUTR Reference</div></div>
       <div class="mb-item" style="width:calc(50% - 4px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-speaker-rgb.webp"><div class="mb-label">RGB Tower Speaker — Bass System</div></div>
       <div class="mb-item" style="width:calc(50% - 4px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-speaker-wood.png"><div class="mb-label">Wooden Tower Speaker — Bass System</div></div>
+    </div>
+  </div>
+
+  <!-- Page 6: Environment — Level 1 Act 1 -->
+  <div class="mb-page" id="mbPage5">
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-cloud-city.png"><div class="mb-label">Cloud City — Floating Utopia Vibes</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-treehouse-spiral.png"><div class="mb-label">Treehouse — Spiral Staircase</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-treehouse-cabin.webp"><div class="mb-label">Treehouse — Rustic Cabin in Canopy</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-golden-palace.webp"><div class="mb-label">Golden Palace — Grand Architecture</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-golden-hall.png"><div class="mb-label">Golden Hall — Sparks & Spectacle</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-neon-strips.webp"><div class="mb-label">Neon LED Strips — Color Palette</div></div>
+    </div>
+  </div>
+
+  <!-- Page 7: Environment — Level 2 Act 2 -->
+  <div class="mb-page" id="mbPage6">
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(50% - 4px);height:250px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-nightclub-crowd.png"><div class="mb-label">Nightclub — Packed Dance Floor</div></div>
+      <div class="mb-item" style="width:calc(50% - 4px);height:250px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-nightclub-blue.png"><div class="mb-label">Nightclub — Blue Stage Lighting</div></div>
+      <div class="mb-item" style="width:calc(50% - 4px);height:250px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-illuminati-game.png"><div class="mb-label">We Are Illuminati — Secret Society Vibe</div></div>
+      <div class="mb-item" style="width:calc(50% - 4px);height:250px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-spotlight-pink.webp"><div class="mb-label">Spotlight — Stage Lighting Reference</div></div>
+    </div>
+  </div>
+
+  <!-- Page 8: Environment — Level 3 Act 3 -->
+  <div class="mb-page" id="mbPage7">
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(33% - 6px);height:160px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-hollywood-sign.png"><div class="mb-label">Hollywood Sign — Landmark Reference</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:160px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-hollywood-wide.webp"><div class="mb-label">Hollywood Sign — Wide Hillside View</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:160px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-la-stamp.webp"><div class="mb-label">Los Angeles — City Identity Stamp</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:160px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-green-mountain.webp"><div class="mb-label">Green Mountainside — Lush Landscape</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:160px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-green-valley.webp"><div class="mb-label">Mountain Valley — Stream & Meadows</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:160px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-green-hills.png"><div class="mb-label">Rolling Green Hills — Open Terrain</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:160px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-boulder.webp"><div class="mb-label">Boulder — Terrain Obstacle Reference</div></div>
+    </div>
+  </div>
+
+  <!-- Page 9: Environment — Arena Map -->
+  <div class="mb-page" id="mbPage8">
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-walnuts.webp"><div class="mb-label">Walnuts — Planet WALNAUTR Surface</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-purple-banner.png"><div class="mb-label">Royal Banner — Arena Decoration</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-stained-glass.png"><div class="mb-label">Stained Glass — Arena Window Light</div></div>
     </div>
   </div>
 </div>

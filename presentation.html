@@ -134,6 +134,28 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
 .dmg-num{position:absolute;font-size:28px;font-weight:900;color:var(--magenta);text-shadow:0 2px 4px #000;pointer-events:none;z-index:200;animation:dmgFloat 1s ease forwards}
 @keyframes dmgFloat{0%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-60px) scale(.8)}}
 
+/* Moodboard overlay */
+#moodboard-overlay{position:absolute;inset:0;z-index:200;display:none;background:rgba(10,8,12,.97);flex-direction:column}
+#moodboard-overlay.active{display:flex}
+#moodboard-overlay .mb-header{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--wood2);background:rgba(30,26,36,.9)}
+#moodboard-overlay .mb-header h2{font-size:16px;color:var(--gold);flex:1}
+#moodboard-overlay .mb-nav{display:flex;gap:6px}
+#moodboard-overlay .mb-nav button{background:var(--card);border:1px solid var(--wood2);color:var(--text);padding:4px 12px;border-radius:6px;cursor:pointer;font-size:11px}
+#moodboard-overlay .mb-nav button.active{background:var(--magenta);border-color:var(--magenta);color:#fff;font-weight:700}
+#moodboard-overlay .mb-nav button:hover{border-color:var(--gold)}
+#moodboard-overlay .mb-close{background:none;border:1px solid var(--wood2);color:var(--text);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:14px}
+#moodboard-overlay .mb-close:hover{border-color:var(--magenta);color:var(--magenta)}
+.mb-page{display:none;flex:1;overflow-y:auto;padding:12px}
+.mb-page.active{display:flex;gap:12px}
+.mb-grid{display:flex;flex-wrap:wrap;gap:8px;align-content:start;flex:1}
+.mb-grid .mb-item{border-radius:8px;overflow:hidden;border:2px solid var(--wood2);background:var(--card);cursor:pointer;transition:border-color .2s,transform .15s}
+.mb-grid .mb-item:hover{border-color:var(--gold);transform:scale(1.03)}
+.mb-grid .mb-item img{display:block;width:100%;height:100%;object-fit:cover}
+.mb-grid .mb-item .mb-label{font-size:9px;color:var(--dim);text-align:center;padding:3px;background:rgba(0,0,0,.5)}
+.mb-hero{flex-shrink:0;width:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px solid var(--gold);border-radius:10px;background:var(--card);padding:12px}
+.mb-hero img{max-height:260px;border-radius:6px}
+.mb-hero .mb-label{font-size:12px;color:var(--gold);font-weight:700;margin-top:4px}
+
 /* Lightbox */
 #lightbox-overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:30px}
 #lightbox-overlay.active{display:flex}
@@ -183,7 +205,48 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
   <span class="badge" id="sectionBadge">01 MDA</span>
   <span class="counter" id="slideCounter">01 / 26</span>
   <button id="btnBGM" onclick="toggleBGM()">♫ BGM OFF</button>
+  <button id="btnMoodboard" onclick="toggleMoodboard()">🎨 Moodboards</button>
   <button onclick="window.print()">🖨 PDF</button>
+</div>
+
+<!-- Moodboard Overlay -->
+<div id="moodboard-overlay">
+  <div class="mb-header">
+    <h2>🎨 Moodboards</h2>
+    <div class="mb-nav">
+      <button class="active" onclick="showMoodPage(0)">Art Style</button>
+      <button onclick="showMoodPage(1)">Character Design</button>
+    </div>
+    <button class="mb-close" onclick="toggleMoodboard()">&times; Close</button>
+  </div>
+
+  <!-- Page 1: Art Style Moodboard -->
+  <div class="mb-page active" id="mbPage0">
+    <div class="mb-hero" id="mbHeroDanny"></div>
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(33% - 6px);height:180px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="ref-cult-of-lamb.webp"><div class="mb-label">Cult of the Lamb — Diorama & Dark-Cute</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:180px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="ref-hades.webp"><div class="mb-label">Hades — Combat & Weapon Switching</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:180px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="ref-bunnykill-1.png"><div class="mb-label">Bunnykill — Cartoon Violence</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:180px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="ref-bunnykill-2.png"><div class="mb-label">Bunnykill — Action Poses & Ink</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:180px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="ref-ue5-topdown.png"><div class="mb-label">UE5 Top-Down — Camera & Pacing</div></div>
+    </div>
+  </div>
+
+  <!-- Page 2: Character Design Moodboard -->
+  <div class="mb-page" id="mbPage1">
+    <div class="mb-hero" id="mbHeroDanny2"></div>
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-elvis-1.png"><div class="mb-label">Elvis — Rockabilly Stage Pose</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-elvis-2.png"><div class="mb-label">Elvis — Rhinestone Jumpsuit</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-hairstyle.webp"><div class="mb-label">80s Pompadour — Hair Reference</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-gold-chain.png"><div class="mb-label">Gold Dollar Chain — Bling Accessory</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-chip-dale.png"><div class="mb-label">Chip N Dale — Classic Chipmunk Cartoon</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-alvin.webp"><div class="mb-label">Alvin & Chipmunks — Character Poses</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-chipmunk-eat.webp"><div class="mb-label">Real Chipmunk — Cheek Stuffing</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-chipmunk-tree.webp"><div class="mb-label">Real Chipmunk — Climbing Pose</div></div>
+      <div class="mb-item" style="width:calc(33% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-chipmunk-log.webp"><div class="mb-label">Real Chipmunk — Natural Habitat</div></div>
+    </div>
+  </div>
 </div>
 
 <!-- SLIDES -->
@@ -885,6 +948,7 @@ async function loadAllAssets() {
 
   // Populate sprite showcases
   populateShowcases();
+  populateMoodHeroes();
 
   // Set slide backgrounds
   document.querySelectorAll('.slide[data-bg]').forEach(sl => {
@@ -1538,6 +1602,36 @@ function hitBoss() {
     playGameSfx('dannyRoar');
     for (let i=0;i<5;i++) setTimeout(() => spawnParticles(document.getElementById('bossVictory'),30,['#FFB800','#FF2A85','#00F0FF','#44ff44','#fff']), i*300);
   }
+}
+
+// === MOODBOARD ===
+function toggleMoodboard() {
+  const overlay = document.getElementById('moodboard-overlay');
+  overlay.classList.toggle('active');
+  const btn = document.getElementById('btnMoodboard');
+  btn.textContent = overlay.classList.contains('active') ? '🎨 Close Moodboards' : '🎨 Moodboards';
+}
+function showMoodPage(idx) {
+  document.querySelectorAll('.mb-page').forEach((p, i) => p.classList.toggle('active', i === idx));
+  document.querySelectorAll('.mb-nav button').forEach((b, i) => b.classList.toggle('active', i === idx));
+}
+function populateMoodHeroes() {
+  const dannyKey = assets.dannyHead ? 'dannyHead' : null;
+  if (!dannyKey) return;
+  ['mbHeroDanny', 'mbHeroDanny2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || el.children.length) return;
+    const c = assets[dannyKey];
+    const img = document.createElement('img');
+    img.src = (c instanceof HTMLCanvasElement) ? c.toDataURL() : c.src;
+    img.style.cursor = 'pointer';
+    img.onclick = e => { e.stopPropagation(); openLightbox(img.src, 'Danny Devil — Idle Pose'); };
+    el.appendChild(img);
+    const lbl = document.createElement('div');
+    lbl.className = 'mb-label';
+    lbl.textContent = 'Danny Devil — Idle Pose';
+    el.appendChild(lbl);
+  });
 }
 
 // === LIGHTBOX ===

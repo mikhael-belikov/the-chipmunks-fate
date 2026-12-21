@@ -223,6 +223,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
       <button onclick="showMoodPage(6)">Env — Act 2</button>
       <button onclick="showMoodPage(7)">Env — Act 3</button>
       <button onclick="showMoodPage(8)">Env — Arena</button>
+      <button onclick="showMoodPage(9)">Danny Boss</button>
+      <button onclick="showMoodPage(10)">NPCs</button>
     </div>
     <button class="mb-close" onclick="toggleMoodboard()">&times; Close</button>
   </div>
@@ -326,6 +328,36 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a080c;font-family:
       <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-walnuts.webp"><div class="mb-label">Walnuts — Planet WALNAUTR Surface</div></div>
       <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-purple-banner.png"><div class="mb-label">Royal Banner — Arena Decoration</div></div>
       <div class="mb-item" style="width:calc(33% - 6px);height:280px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-env-stained-glass.png"><div class="mb-label">Stained Glass — Arena Window Light</div></div>
+    </div>
+  </div>
+
+  <!-- Page 10: Danny Boss Design -->
+  <div class="mb-page" id="mbPage9">
+    <div class="mb-hero" id="mbHeroDanny" style="display:flex;gap:8px;justify-content:center"></div>
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-danny-baphomet.png"><div class="mb-label">Baphomet — Demonic Authority</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-danny-codex-devil.png"><div class="mb-label">Codex Gigas — Medieval Devil</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-danny-bunnykill-boss.png"><div class="mb-label">Bunnykill — Monster Boss Design</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-danny-fire-monster.png"><div class="mb-label">Fire Monster — Boss Encounter</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-danny-fire-gameplay.webp"><div class="mb-label">Boss Gameplay — Destruction Scene</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-danny-skull-stop.png"><div class="mb-label">Skull Art — Dark Villain Aesthetic</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-danny-red-cloak.webp"><div class="mb-label">Red Cloak — Boss Costume Reference</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-danny-spiked-bracelet.png"><div class="mb-label">Spiked Bracelets — Punk Accessory</div></div>
+    </div>
+  </div>
+
+  <!-- Page 11: NPC Character Design -->
+  <div class="mb-page" id="mbPage10">
+    <div class="mb-hero" id="mbHeroNPCs" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"></div>
+    <div class="mb-grid" style="flex:1">
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-npc-alvin-chipmunks.png"><div class="mb-label">Alvin & Chipmunks — NPC Body Type</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-npc-kid-pajamas.png"><div class="mb-label">Kid — Civilian Clothing Reference</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-npc-paper-cups.png"><div class="mb-label">Party Cups — Prop in Civilian Hands</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-npc-cartoon-fight.png"><div class="mb-label">Cartoon Fight — NPC Combat Pose</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-npc-cute-ghosts.png"><div class="mb-label">Cute Ghosts — Death Animation Ref</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-npc-bouncer.png"><div class="mb-label">Bouncer — Muscular Guard Pose</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-npc-security-earpiece.png"><div class="mb-label">Security — Earpiece & Suit</div></div>
+      <div class="mb-item" style="width:calc(25% - 6px);height:170px" onclick="openLightbox(this.querySelector('img').src,this.querySelector('.mb-label').textContent)"><img src="mood-npc-security-gun.png"><div class="mb-label">Security — Armed Guard Pose</div></div>
     </div>
   </div>
 </div>
@@ -1737,6 +1769,54 @@ function populateMoodHeroes() {
     lbl.className = 'mb-label';
     lbl.textContent = 'In-Game Props';
     propsEl.appendChild(lbl);
+  }
+  // Danny Boss hero: dannyHead + dannyHandOpen side by side
+  const dannyEl = document.getElementById('mbHeroDanny');
+  if (dannyEl && !dannyEl.children.length) {
+    [{ key: 'dannyHead', lbl: 'Danny — Head & Torso' }, { key: 'dannyHandOpen', lbl: 'Danny — Hand Pose' }].forEach(({ key, lbl }) => {
+      if (!assets[key]) return;
+      const c = assets[key];
+      const img = document.createElement('img');
+      img.src = (c instanceof HTMLCanvasElement) ? c.toDataURL() : c.src;
+      img.style.maxHeight = '120px';
+      img.style.cursor = 'pointer';
+      img.onclick = e => { e.stopPropagation(); openLightbox(img.src, lbl); };
+      dannyEl.appendChild(img);
+    });
+    const lbl = document.createElement('div');
+    lbl.className = 'mb-label';
+    lbl.textContent = 'Danny — The Final Boss';
+    lbl.style.width = '100%';
+    lbl.style.textAlign = 'center';
+    dannyEl.appendChild(lbl);
+  }
+  // NPC heroes: civilian idle, civilian hit, security idle, security attack, security defeat, bouncer idle, bouncer attack
+  const npcEl = document.getElementById('mbHeroNPCs');
+  if (npcEl && !npcEl.children.length) {
+    const npcAssets = [
+      { key: 'civilian', lbl: 'Civilian — Idle' },
+      { key: 'security', lbl: 'Security — Idle' },
+      { key: 'securityAtk', lbl: 'Security — Attack' },
+      { key: 'securityDefeat', lbl: 'Security — Defeat' },
+      { key: 'bouncer', lbl: 'Bouncer — Idle' },
+      { key: 'bouncerAtk', lbl: 'Bouncer — Attack' },
+    ];
+    npcAssets.forEach(({ key, lbl }) => {
+      if (!assets[key]) return;
+      const c = assets[key];
+      const img = document.createElement('img');
+      img.src = (c instanceof HTMLCanvasElement) ? c.toDataURL() : c.src;
+      img.style.maxHeight = '90px';
+      img.style.cursor = 'pointer';
+      img.onclick = e => { e.stopPropagation(); openLightbox(img.src, lbl); };
+      npcEl.appendChild(img);
+    });
+    const lbl = document.createElement('div');
+    lbl.className = 'mb-label';
+    lbl.textContent = 'In-Game NPC Sprites';
+    lbl.style.width = '100%';
+    lbl.style.textAlign = 'center';
+    npcEl.appendChild(lbl);
   }
 }
 
